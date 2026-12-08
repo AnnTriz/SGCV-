@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SGCV - Sistema de Gestão de Centros de Convivência</title>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config Customization -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              primary: '#0f5146',
+              primaryHover: '#0a3d35',
+              surface: '#f9f9ff',
+              textDark: '#123831',
+              muted: '#52605c',
+              borderLight: '#dbe5e1',
+            }
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="base-layout">
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f9f9ff;
+      color: #1a2b27;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+  </style>
+<style data-purpose="card-elevation">
+    .card-login {
+      background-color: #ffffff;
+      border: 1px solid #e2ece8;
+      border-radius: 1.25rem;
+      box-shadow: 0 10px 30px -5px rgba(15, 81, 70, 0.05), 0 4px 12px -2px rgba(15, 81, 70, 0.02);
+    }
+  </style>
+<!-- END: Custom Styles -->
+</head>
+<body class="flex flex-col justify-between min-h-screen text-slate-800 antialiased selection:bg-[#0f5146]/10 selection:text-[#0f5146]">
+<!-- BEGIN: MainHeader -->
+<header class="w-full px-8 lg:px-16 pt-7 pb-4" data-purpose="institutional-header">
+<div class="max-w-[1360px] mx-auto flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+<!-- Unidade Institucional -->
+<p class="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+        CENTRO DE CONVIVÊNCIA IPÊ <span class="mx-1 text-slate-400">/</span> ARCOVERDE–PE
+      </p>
+<!-- Subtítulo de Apoio Institucional -->
+<p class="text-xs font-medium text-slate-500 tracking-wide">
+        Gestão de vínculos e convivência
+      </p>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: MainContent -->
+<main class="flex-grow flex items-center justify-center px-6 lg:px-16 py-6" data-purpose="login-container">
+<div class="max-w-[1240px] w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+<!-- BEGIN: LeftBrandColumn -->
+<section class="lg:col-span-6 flex flex-col justify-center max-w-[540px] mx-auto lg:mx-0" data-purpose="brand-presentation">
+<!-- Ilustração Vetorial Humanizada em Estilo Flat / Linha de Contorno -->
+<div class="w-full mb-8 flex justify-center lg:justify-start" data-purpose="vector-illustration">
+<svg aria-label="Três pessoas sentadas convivendo em harmonia com uma planta ao lado" class="w-full max-w-[460px] h-auto" fill="none" role="img" viewbox="0 0 480 240" xmlns="http://www.w3.org/2000/svg">
+<!-- Linha do chão -->
+<path d="M40 232H440" stroke="#E2ECE8" stroke-linecap="round" stroke-width="2"></path>
+<!-- Cadeira 1 (Esquerda) -->
+<path d="M82 152L78 228M136 152L140 228M76 170H142" stroke="#52605C" stroke-linecap="round" stroke-width="2.5"></path>
+<path d="M82 120V152" stroke="#52605C" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Senhora 1 (Afrodescendente / Cabelo grisalho ondulado) -->
+<path d="M96 82C96 70 122 70 122 82C122 92 96 92 96 82Z" fill="#C2D1CD" stroke="#0F5146" stroke-width="2"></path>
+<path d="M88 80C88 64 100 58 110 58C124 58 132 66 132 80C132 88 126 94 126 94C126 94 120 98 110 98C98 98 88 90 88 80Z" fill="#B4C5C0" stroke="#0F5146" stroke-width="2"></path>
+<!-- Rosto -->
+<circle cx="109" cy="84" fill="#9C6B4D" r="14" stroke="#0F5146" stroke-width="2"></circle>
+<path d="M106 85C108 87 112 87 114 85" stroke="#0F5146" stroke-linecap="round" stroke-width="1.8"></path>
+<circle cx="104" cy="81" fill="#0F5146" r="1.5"></circle>
+<circle cx="114" cy="81" fill="#0F5146" r="1.5"></circle>
+<!-- Corpo / Vestimenta Verde Floresta -->
+<path d="M92 104C92 98 126 98 126 104L134 162H84L92 104Z" fill="#0F5146" stroke="#0F5146" stroke-width="2"></path>
+<!-- Braço gesticulando em conversa -->
+<path d="M124 116L148 110L158 114" stroke="#9C6B4D" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"></path>
+<!-- Saia / Pernas -->
+<path d="M86 160H132L136 190H82L86 160Z" fill="#E8F1EE" stroke="#0F5146" stroke-width="2"></path>
+<path d="M98 190V216M120 190V216" stroke="#9C6B4D" stroke-linecap="round" stroke-width="4.5"></path>
+<rect fill="#0F5146" height="6" rx="3" width="14" x="92" y="214"></rect>
+<rect fill="#0F5146" height="6" rx="3" width="14" x="114" y="214"></rect>
+<!-- Cadeira 2 (Centro) -->
+<path d="M192 152L188 228M246 152L250 228M186 170H252" stroke="#52605C" stroke-linecap="round" stroke-width="2.5"></path>
+<path d="M192 120V152" stroke="#52605C" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Senhor 2 (Óculos / Camisa bege) -->
+<!-- Cabelo / Cabeça -->
+<path d="M202 72C202 62 236 62 236 72" stroke="#0F5146" stroke-width="2"></path>
+<circle cx="219" cy="82" fill="#E2BD96" r="14" stroke="#0F5146" stroke-width="2"></circle>
+<!-- Óculos -->
+<circle cx="213" cy="80" fill="none" r="4.5" stroke="#0F5146" stroke-width="1.8"></circle>
+<circle cx="225" cy="80" fill="none" r="4.5" stroke="#0F5146" stroke-width="1.8"></circle>
+<line stroke="#0F5146" stroke-width="1.8" x1="217.5" x2="220.5" y1="80" y2="80"></line>
+<path d="M216 88C218 89 221 89 223 88" stroke="#0F5146" stroke-linecap="round" stroke-width="1.8"></path>
+<!-- Roupa Bege Confortável -->
+<path d="M200 102C200 96 238 96 238 102L244 162H194L200 102Z" fill="#DDD1BC" stroke="#0F5146" stroke-width="2"></path>
+<!-- Detalhe gola -->
+<path d="M214 96L219 106L224 96" stroke="#0F5146" stroke-width="1.8"></path>
+<line stroke="#0F5146" stroke-width="1.5" x1="219" x2="219" y1="106" y2="162"></line>
+<!-- Calça Verde Oliva / Sapatos -->
+<path d="M196 160H242L244 216H230L222 178L214 216H200L196 160Z" fill="#4B7770" stroke="#0F5146" stroke-width="2"></path>
+<rect fill="#0F5146" height="6" rx="3" width="14" x="194" y="214"></rect>
+<rect fill="#0F5146" height="6" rx="3" width="14" x="230" y="214"></rect>
+<!-- Cadeira 3 (Direita) -->
+<path d="M302 152L298 228M356 152L360 228M296 170H362" stroke="#52605C" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Educadora / Assistente Social (Jovem, prancheta de atendimento) -->
+<!-- Cabelo preto longo -->
+<path d="M328 66C314 66 308 78 308 98C308 116 312 122 312 122C314 106 318 88 328 88C338 88 344 104 346 122C346 122 350 112 350 98C350 78 342 66 328 66Z" fill="#1C4039" stroke="#0F5146" stroke-width="1.5"></path>
+<circle cx="328" cy="84" fill="#BA8767" r="13" stroke="#0F5146" stroke-width="2"></circle>
+<circle cx="324" cy="82" fill="#0F5146" r="1.5"></circle>
+<circle cx="333" cy="82" fill="#0F5146" r="1.5"></circle>
+<path d="M326 88C328 90 331 90 333 88" stroke="#0F5146" stroke-linecap="round" stroke-width="1.8"></path>
+<!-- Blusa Branca / Acolhimento -->
+<path d="M312 102C312 96 344 96 344 102L348 158H308L312 102Z" fill="#EEF5F3" stroke="#0F5146" stroke-width="2"></path>
+<!-- Prancheta / Pasta no colo -->
+<rect fill="#C7B299" height="28" rx="2" stroke="#0F5146" stroke-width="2" transform="rotate(-6 316 124)" width="24" x="316" y="124"></rect>
+<path d="M306 126L322 134M348 126L334 136" stroke="#BA8767" stroke-linecap="round" stroke-width="4.5"></path>
+<!-- Calça / Pernas -->
+<path d="M310 156H346L348 216H336L331 180L326 216H314L310 156Z" fill="#A1C4BC" stroke="#0F5146" stroke-width="2"></path>
+<rect fill="#0F5146" height="6" rx="3" width="14" x="308" y="214"></rect>
+<rect fill="#0F5146" height="6" rx="3" width="14" x="336" y="214"></rect>
+<!-- Planta em Vaso (Ícone de Vida, Cultivo e Convivência) -->
+<path d="M386 186L390 224H410L414 186H386Z" fill="#D3BA9E" stroke="#0F5146" stroke-width="2"></path>
+<!-- Folhas da Planta Ipê / Broto verde -->
+<path d="M400 186V142" stroke="#0F5146" stroke-linecap="round" stroke-width="2.5"></path>
+<path d="M400 168C414 162 422 152 420 144C412 144 402 154 400 168Z" fill="#3D7D72" stroke="#0F5146" stroke-width="1.8"></path>
+<path d="M400 154C386 148 382 138 384 130C392 130 400 142 400 154Z" fill="#0F5146" stroke="#0F5146" stroke-width="1.8"></path>
+<path d="M400 142C404 130 412 122 418 124C418 132 410 138 400 142Z" fill="#3D7D72" stroke="#0F5146" stroke-width="1.8"></path>
+</svg>
+</div>
+<!-- Título e Subtítulo Institucionais -->
+<h1 class="text-3xl sm:text-4xl lg:text-[40px] font-bold text-[#0f5146] leading-[1.18] tracking-tight">
+          Cuidar de pessoas.<br/>Fortalecer vínculos.
+        </h1>
+<p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-[430px]">
+          Um espaço para organizar a convivência e apoiar os cuidados de cada dia.
+        </p>
+</section>
+<!-- END: LeftBrandColumn -->
+<!-- BEGIN: RightCardColumn -->
+<section class="lg:col-span-6 flex justify-center lg:justify-end" data-purpose="login-form-wrapper">
+<div class="card-login w-full max-w-[460px] p-8 sm:p-10 transition-all duration-200">
+<!-- Cabeçalho do Card -->
+<div class="mb-7">
+<h2 class="text-2xl sm:text-[28px] font-bold text-slate-800 tracking-tight">
+              Boas-vindas ao SGCV
+            </h2>
+<p class="mt-2 text-sm text-slate-500 leading-relaxed">
+              Entre com seu e-mail e sua senha para acessar o sistema.
+            </p>
+</div>
+<!-- Formulário de Autenticação -->
+<form class="space-y-5" id="form-login" onsubmit="event.preventDefault();">
+<!-- Campo de E-mail -->
+<div data-purpose="input-email-block">
+<label class="block text-sm font-semibold text-slate-800 mb-1.5" for="email">
+                E-mail de acesso
+              </label>
+<input autocomplete="email" class="w-full px-4 py-3 text-slate-800 placeholder-slate-400 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0f5146]/20 focus:border-[#0f5146] transition-colors text-sm" id="email" name="email" placeholder="Digite seu e-mail" required="" type="email"/>
+<p class="mt-1.5 text-xs text-slate-500">
+                Use o e-mail cadastrado pela Direção.
+              </p>
+</div>
+<!-- Campo de Senha -->
+<div data-purpose="input-password-block">
+<label class="block text-sm font-semibold text-slate-800 mb-1.5" for="password">
+                Senha
+              </label>
+<div class="relative">
+<input autocomplete="current-password" class="w-full pl-4 pr-24 py-3 text-slate-800 placeholder-slate-400 bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0f5146]/20 focus:border-[#0f5146] transition-colors text-sm" id="password" name="password" placeholder="Digite sua senha" required="" type="password"/>
+<!-- Botão Alternar Visibilidade da Senha -->
+<button aria-label="Alternar visibilidade da senha" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-xs font-semibold text-[#0f5146] hover:text-[#0a3d35] focus:outline-none focus:underline space-x-1" id="toggle-password" type="button">
+<svg aria-hidden="true" class="w-4 h-4" fill="none" id="eye-icon" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span id="eye-text">Mostrar</span>
+</button>
+</div>
+</div>
+<!-- Botão de Ação Primária -->
+<div class="pt-1">
+<button class="w-full py-3 px-4 bg-[#0f5146] hover:bg-[#0b3e36] active:bg-[#072a24] text-white font-semibold text-sm rounded-lg shadow-sm hover:shadow transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#0f5146]" type="submit">
+                Entrar
+              </button>
+</div>
+</form>
+<!-- Divisor e Suporte de Acesso -->
+<div class="mt-8 pt-6 border-t border-slate-100" data-purpose="support-block">
+<h3 class="text-sm font-semibold text-slate-800">
+              Precisa de acesso ou esqueceu a senha?
+            </h3>
+<p class="mt-1 text-xs text-slate-500 leading-relaxed">
+              Fale com a Direção do seu centro. Ela é responsável pelo cadastro e pela ajuda com o acesso.
+            </p>
+</div>
+</div>
+</section>
+<!-- END: RightCardColumn -->
+</div>
+</main>
+<!-- END: MainContent -->
+<!-- BEGIN: MainFooter -->
+<footer class="w-full py-6 px-4" data-purpose="institutional-footer">
+<div class="max-w-md mx-auto flex items-center justify-center space-x-2 text-xs text-slate-500 font-medium">
+<!-- Ícone de Escudo / Segurança da Informação -->
+<svg aria-hidden="true" class="w-4 h-4 text-[#0f5146] shrink-0" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span>Seu acesso é individual. Não compartilhe sua senha.</span>
+</div>
+</footer>
+<!-- END: MainFooter -->
+<!-- BEGIN: InteractiveScripts -->
+<script data-purpose="password-visibility-toggle">
+    const toggleButton = document.getElementById('toggle-password');
+    const passwordInput = document.getElementById('password');
+    const eyeText = document.getElementById('eye-text');
+    const eyeIcon = document.getElementById('eye-icon');
+
+    toggleButton.addEventListener('click', () => {
+      const isPassword = passwordInput.getAttribute('type') === 'password';
+      if (isPassword) {
+        passwordInput.setAttribute('type', 'text');
+        eyeText.textContent = 'Ocultar';
+        eyeIcon.innerHTML = `
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" />
+        `;
+      } else {
+        passwordInput.setAttribute('type', 'password');
+        eyeText.textContent = 'Mostrar';
+        eyeIcon.innerHTML = `
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+        `;
+      }
+    });
+  </script>
+<!-- END: InteractiveScripts -->
+</body></html>

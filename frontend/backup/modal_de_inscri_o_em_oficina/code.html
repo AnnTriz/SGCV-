@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"inverse-primary":"#96d2c4","surface-dim":"#cfdaf2","on-error-container":"#93000a","inverse-on-surface":"#ecf1ff","secondary-fixed":"#97f5cc","tertiary":"#552300","on-secondary-container":"#007353","secondary":"#006c4e","on-primary-container":"#87c2b4","inverse-surface":"#263143","surface-variant":"#d8e3fb","surface-container-lowest":"#ffffff","primary-fixed-dim":"#96d2c4","tertiary-container":"#783400","surface":"#f9f9ff","on-primary":"#ffffff","error-container":"#ffdad6","surface-container":"#e7eeff","surface-container-highest":"#d8e3fb","on-secondary-fixed":"#002115","background":"#f9f9ff","on-tertiary-fixed":"#331200","error":"#ba1a1a","outline-variant":"#bfc9c5","on-background":"#111c2d","primary-container":"#0f5146","on-secondary":"#ffffff","outline":"#707976","surface-tint":"#2c685c","on-primary-fixed-variant":"#0d5045","tertiary-fixed-dim":"#ffb68e","surface-bright":"#f9f9ff","on-surface":"#111c2d","primary-fixed":"#b2efdf","primary":"#003930","surface-container-high":"#dee8ff","on-surface-variant":"#404946","on-tertiary":"#ffffff","on-secondary-fixed-variant":"#00513a","tertiary-fixed":"#ffdbca","secondary-fixed-dim":"#7bd8b1","secondary-container":"#97f5cc","on-error":"#ffffff","on-tertiary-container":"#ff9f68","surface-container-low":"#f0f3ff","on-tertiary-fixed-variant":"#763300","on-primary-fixed":"#00201b"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-sm":"0.5rem","space-xs":"0.25rem","space-md":"1rem","space-xl":"2rem","space-lg":"1.5rem","margin":"2rem","gutter-mobile":"1rem","gutter":"1.5rem","margin-mobile":"1rem"},"fontFamily":{"body-md":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"display":["Plus Jakarta Sans"]},"fontSize":{"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"600"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"headline-sm":["16px",{"lineHeight":"24px","fontWeight":"600"}],"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"500"}],"headline-lg-mobile":["22px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"display":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between"><div class="flex flex-col"><div class="h-16 px-space-lg flex items-center gap-space-sm bg-surface-container-low"><div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary"><span class="material-symbols-outlined text-[24px]">forest</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary leading-tight">SGCV</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-none">CC Ipê • Arcoverde-PE</span></div></div><div class="px-space-md py-space-sm"><div class="bg-secondary-container/30 px-space-sm py-space-xs rounded-lg flex items-center gap-space-xs mb-space-sm"><span class="material-symbols-outlined text-secondary text-[18px]">spa</span><span class="font-label-sm text-label-sm text-on-secondary-container font-semibold">Vínculos e Convivência</span></div></div><nav class="flex flex-col gap-space-xs px-space-md flex-1" data-active-classes="bg-primary-container text-on-primary font-label-lg rounded-lg shadow-sm"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="indicadores-painel" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span class="font-label-lg text-label-lg">Indicadores / Painel</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="participantes" href="#"><span class="material-symbols-outlined text-[20px]">diversity_1</span><span class="font-label-lg text-label-lg">Participantes</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-md py-space-sm transition-colors bg-primary-container text-on-primary font-label-lg rounded-lg shadow-sm" data-path="oficinas-e-atividades" href="#"><span class="material-symbols-outlined text-[20px]">palette</span><span class="font-label-lg text-label-lg">Oficinas e Atividades</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="calendario" href="#"><span class="material-symbols-outlined text-[20px]">calendar_month</span><span class="font-label-lg text-label-lg">Calendário</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="ocorrencias-de-saude" href="#"><span class="material-symbols-outlined text-[20px]">medical_services</span><span class="font-label-lg text-label-lg">Ocorrências de Saúde</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="equipe-e-acessos" href="#"><span class="material-symbols-outlined text-[20px]">badge</span><span class="font-label-lg text-label-lg">Equipe e Acessos</span></a></nav></div><div class="p-space-md bg-surface-container-low/60 m-space-md rounded-xl flex flex-col gap-space-xs"><div class="flex items-center gap-space-xs text-secondary"><span class="material-symbols-outlined text-[16px]">verified_user</span><span class="font-label-sm text-label-sm font-semibold">Rede SUAS Protegida</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">Dados socioassistenciais tratados sob sigilo ético e LGPD.</p></div></aside><div class="pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md"><span class="font-label-md text-label-md text-on-surface-variant bg-surface-container px-space-sm py-space-xs rounded-full">Unidade Arcoverde / Polo Centro</span></div><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm pl-space-md"><div class="flex flex-col text-right"><span class="font-label-lg text-label-lg text-on-surface leading-tight">Helena Duarte</span><div class="flex items-center gap-space-xs justify-end"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Direção • Ativa</span></div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 px-space-xl pb-space-xl bg-surface flex-1"><div class="flex flex-col w-full relative">
+<!-- ==================== BACKGROUND VIEW: GESTÃO DE OFICINAS & ATIVIDADES (CONTEXTUAL) ==================== -->
+<div class="w-full filter blur-[2px] opacity-40 pointer-events-none select-none transition-all duration-300">
+<!-- Header contextual de fundo -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md mb-space-lg">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs text-secondary font-label-md">
+<span class="material-symbols-outlined text-[16px]">palette</span>
+<span>Ciclo Socioassistencial 2026 • Semestre I</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Oficinas e Convivência Comunitária</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Gestão de vagas, oficineiros credenciados e fortalecimento de vínculos no CC Ipê.</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="flex items-center gap-space-xs bg-surface-container text-primary font-label-lg px-space-md py-space-sm rounded-lg shadow-sm">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+          Filtrar Modalidades
+        </button>
+<button class="flex items-center gap-space-xs bg-primary-container text-on-primary font-label-lg px-space-md py-space-sm rounded-lg shadow-sm">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+          Nova Matrícula
+        </button>
+</div>
+</div>
+<!-- Mini Cards de Estatística do Fundo -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-md mb-space-lg">
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[26px]">groups</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider">Matrículas Totais</span>
+<span class="font-headline-md text-primary">184</span>
+<span class="font-body-sm text-secondary font-medium">92% de ocupação ativa</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[26px]">event_available</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider">Turmas Regulares</span>
+<span class="font-headline-md text-primary">14</span>
+<span class="font-body-sm text-on-surface-variant">4 turnos disponíveis</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[26px]">elderly</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider">Pessoas Idosas (SCFV)</span>
+<span class="font-headline-md text-primary">112</span>
+<span class="font-body-sm text-on-surface-variant">Polo Centro e Periferia</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-secondary-container/40 flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[26px]">volunteer_activism</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-on-surface-variant uppercase tracking-wider">Assiduidade Média</span>
+<span class="font-headline-md text-on-secondary-container">94.8%</span>
+<span class="font-body-sm text-secondary font-medium">Meta SUAS superada</span>
+</div>
+</div>
+</div>
+<!-- Grid de Oficinas Simulada ao Fundo -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="bg-surface-container text-primary font-label-sm px-space-sm py-space-xs rounded-full">Artes &amp; Cultura</span>
+<span class="bg-secondary-container/60 text-on-secondary-container font-label-sm px-space-sm py-space-xs rounded-full font-semibold">4 Vagas</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Movimento e equilíbrio</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">Facilitador Rafael Lima • Seg/Qua 08:00</p>
+</div>
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="bg-surface-container text-primary font-label-sm px-space-sm py-space-xs rounded-full">Expressão</span>
+<span class="bg-error-container text-on-error-container font-label-sm px-space-sm py-space-xs rounded-full font-semibold">Lotada</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Artesanato Criativo</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">Facilitadora Solange Maia • Sex 14:00</p>
+</div>
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="bg-surface-container text-primary font-label-sm px-space-sm py-space-xs rounded-full">Saúde Corporal</span>
+<span class="bg-surface-container-high text-on-surface font-label-sm px-space-sm py-space-xs rounded-full">2 Vagas</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Dança Sênior</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">Educador Danilo • Ter 09:00</p>
+</div>
+</div>
+</div>
+<!-- ==================== OVERLAY BACKDROP & MODAL DIALOG (RF-11, RF-12, RN-03, RN-05) ==================== -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-space-sm sm:p-space-lg bg-inverse-surface/60 backdrop-blur-sm transition-opacity">
+<!-- Modal Window Structure -->
+<div class="relative w-full max-w-5xl max-h-[942px] bg-surface-container-lowest rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+<!-- Top Decorative Color Band -->
+<div class="h-2 w-full bg-gradient-to-r from-primary via-primary-container to-secondary"></div>
+<!-- Modal Header -->
+<div class="px-space-lg py-space-md sm:py-space-lg bg-surface-container-low flex items-start justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shadow-sm shrink-0">
+<span class="material-symbols-outlined text-[26px]">how_to_reg</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs mb-0.5">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">SUAS • Serviço de Convivência e Fortalecimento de Vínculos</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">RF-11 / RF-12</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-primary tracking-tight">Inscrever Participante em Oficina</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Selecione a oficina e o participante para efetivar a matrícula no ciclo socioassistencial com validação automática de capacidade e choques de grade.</p>
+</div>
+</div>
+<!-- Botão Fechar -->
+<button aria-label="Fechar Janela Modal" class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container p-space-xs rounded-full transition-colors flex items-center justify-center" type="button">
+<span class="material-symbols-outlined text-[24px]">close</span>
+</button>
+</div>
+<!-- Modal Body (Scrollable Split View) -->
+<div class="flex-1 overflow-y-auto p-space-lg lg:p-space-xl">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- Coluna Principal do Formulário e Seleção (7 Colunas) -->
+<div class="lg:col-span-7 flex flex-col gap-space-lg">
+<!-- CAMPO 1: Participante Selecionado -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-primary flex items-center justify-between">
+<span>Participante (Cidadão Atendido)</span>
+<span class="font-label-sm text-secondary font-medium">Cadastro Regularizado • NIS Válido</span>
+</label>
+<!-- Card de Participante Ativo -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex flex-col gap-space-xs">
+<div class="flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-label-lg shrink-0">
+                      MC
+                    </div>
+<div class="flex flex-col truncate">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Maria do Carmo Silva</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Cadastro 0042 • 72 anos • Bairro São Cristóvão</span>
+</div>
+</div>
+<button class="shrink-0 text-secondary hover:text-primary font-label-md flex items-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">swap_horiz</span>
+<span>Alterar</span>
+</button>
+</div>
+<!-- Oficinas Já Ativas da Participante -->
+<div class="mt-space-xs pt-space-xs flex flex-wrap items-center gap-space-xs">
+<span class="font-label-sm text-on-surface-variant">3 oficinas já ativas:</span>
+<span class="inline-flex items-center gap-1 bg-surface-container px-2 py-0.5 rounded-md font-label-sm text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Dança Sênior (Ter)
+                  </span>
+<span class="inline-flex items-center gap-1 bg-surface-container px-2 py-0.5 rounded-md font-label-sm text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Memória em roda (Qua)
+                  </span>
+<span class="inline-flex items-center gap-1 bg-surface-container px-2 py-0.5 rounded-md font-label-sm text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Coral Ipê (Qui)
+                  </span>
+</div>
+</div>
+</div>
+<!-- CAMPO 2: Seleção da Oficina com Validações Interativas (RF-11, RF-12, RN-03, RN-05) -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-primary">Selecione a Oficina Desejada</label>
+<span class="font-label-sm text-on-surface-variant">Status em tempo real das turmas</span>
+</div>
+<!-- Lista de Opções com Estados de Regras de Negócio -->
+<div class="flex flex-col gap-space-sm">
+<!-- OPÇÃO A: SELECIONADA & APTA (Movimento e Equilíbrio) -->
+<label class="relative flex flex-col p-space-md rounded-xl bg-secondary-container/20 cursor-pointer shadow-sm transition-all hover:bg-secondary-container/30">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<input checked="" class="mt-1 w-4 h-4 text-primary-container focus:ring-secondary accent-primary-container cursor-pointer" name="oficina_id" type="radio"/>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-headline-sm text-headline-sm text-primary">Movimento e equilíbrio</span>
+<span class="bg-secondary text-on-secondary text-label-sm px-2 py-0.5 rounded-full font-semibold">Vagas Disponíveis</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Oficineiro: Rafael Lima • Sala Multiuso / Movimento</span>
+<div class="flex items-center gap-space-md mt-space-xs font-body-sm text-body-sm text-on-surface">
+<span class="flex items-center gap-1 text-primary font-medium">
+<span class="material-symbols-outlined text-[16px]">schedule</span> Seg e Qua • 08:00 às 09:00
+                          </span>
+<span class="flex items-center gap-1 text-secondary font-medium">
+<span class="material-symbols-outlined text-[16px]">person_check</span> 4 vagas restantes (6/10 matriculados)
+                          </span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary text-[24px]">verified</span>
+</div>
+<!-- Barra de Capacidade -->
+<div class="mt-space-sm flex flex-col gap-1">
+<div class="flex justify-between font-label-sm text-on-surface-variant">
+<span>Capacidade da Turma</span>
+<span class="font-semibold text-secondary">60% preenchida</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-secondary h-1.5 rounded-full" style="width: 60%"></div>
+</div>
+</div>
+<!-- Validação de Não-Conflito -->
+<div class="mt-space-sm flex items-center gap-space-xs text-secondary font-label-sm bg-surface-container-lowest/80 px-space-sm py-1 rounded-md">
+<span class="material-symbols-outlined text-[16px]">task_alt</span>
+<span>Sem conflito de agenda com as oficinas atuais de Maria do Carmo.</span>
+</div>
+</label>
+<!-- OPÇÃO B: BLOQUEADA POR CAPACIDADE ESGOTADA (RN-03) -->
+<div class="relative flex flex-col p-space-md rounded-xl bg-surface-container-low/60 opacity-80 cursor-not-allowed">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<input class="mt-1 w-4 h-4 text-outline accent-outline cursor-not-allowed" disabled="" name="oficina_id" type="radio"/>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-headline-sm text-headline-sm text-on-surface-variant line-through">Artesanato Criativo e Cidadania</span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed font-label-sm px-2 py-0.5 rounded-full font-bold">Lotada (RN-03)</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Oficineira: Solange Maia • Ateliê de Expressão</span>
+<div class="flex items-center gap-space-md mt-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span> Sextas-feiras • 14:00 às 16:00
+                          </span>
+<span class="text-tertiary font-medium">
+                            20/20 vagas preenchidas
+                          </span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[20px]">block</span>
+</div>
+<!-- Mensagem Regra RN-03 -->
+<div class="mt-space-xs flex items-center gap-space-xs text-tertiary font-label-sm bg-tertiary-fixed/40 px-space-sm py-1 rounded-md">
+<span class="material-symbols-outlined text-[16px]">info</span>
+<span>Capacidade máxima atingida (Regra RN-03). Inscrição bloqueada para manter a proporção pedagógica.</span>
+</div>
+</div>
+<!-- OPÇÃO C: BLOQUEADA POR CONFLITO DE HORÁRIO (RN-05) -->
+<div class="relative flex flex-col p-space-md rounded-xl bg-surface-container-low/60 opacity-80 cursor-not-allowed">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<input class="mt-1 w-4 h-4 text-outline accent-outline cursor-not-allowed" disabled="" name="oficina_id" type="radio"/>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs flex-wrap">
+<span class="font-headline-sm text-headline-sm text-on-surface-variant">Pilates Adaptado para Mobilidade</span>
+<span class="bg-error-container text-on-error-container font-label-sm px-2 py-0.5 rounded-full font-bold">Choque de Horário (RN-05)</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Fisioterapeuta: Camila Castro • Sala de Cinesioterapia</span>
+<div class="flex items-center gap-space-md mt-space-xs font-body-sm text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-1 text-error font-medium">
+<span class="material-symbols-outlined text-[16px]">event_busy</span> Terças-feiras • 09:00 às 10:00
+                          </span>
+<span class="text-on-surface-variant">3 vagas livres</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-error text-[20px]">event_busy</span>
+</div>
+<!-- Mensagem Regra RN-05 -->
+<div class="mt-space-xs flex items-center gap-space-xs text-on-error-container font-label-sm bg-error-container/40 px-space-sm py-1 rounded-md">
+<span class="material-symbols-outlined text-[16px]">warning</span>
+<span>Conflito detectado: coincide com 'Dança Sênior' nas terças às 09:00 (Regra RN-05). Inscrição indisponível.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- BLOCO DE FORMULÁRIO COMPLEMENTAR: DATA & OBSERVAÇÃO ACOLHEDORA -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface">Data da Matrícula</label>
+<div class="relative flex items-center">
+<input class="w-full h-11 px-space-md bg-surface-container rounded-lg font-body-md text-on-surface outline-none cursor-default" readonly="" type="text" value="04/11/2026"/>
+<span class="material-symbols-outlined absolute right-3 text-on-surface-variant text-[20px] pointer-events-none">calendar_today</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Registro cronológico SUAS automático.</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface">Modalidade de Encaminhamento</label>
+<div class="relative flex items-center">
+<select class="w-full h-11 px-space-md bg-surface-container rounded-lg font-body-md text-on-surface outline-none">
+<option selected="">Demanda Espontânea / Convivência</option>
+<option>Encaminhamento CRAS 1</option>
+<option>CREAS / Proteção Especial</option>
+<option>Equipe de Saúde da Família (eSF)</option>
+</select>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Classificação para prontuário socioassistencial.</span>
+</div>
+</div>
+<!-- Observações Socioassistenciais -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface">Observações Socioassistenciais / Cuidado</label>
+<span class="font-label-sm text-secondary font-medium">Laudo médico anexado</span>
+</div>
+<textarea class="w-full p-space-md bg-surface-container-lowest rounded-xl font-body-md text-on-surface outline-none focus:bg-surface-container transition-colors shadow-sm" placeholder="Ex: Orientações de acessibilidade, recomendações de saúde ou peculiaridades para acolhimento..." rows="3">Participante liberada para exercícios leves sem impacto. Orientação médica anexada ao cadastro. Preferência por atividades perto de locais de hidratação e descanso.</textarea>
+</div>
+</div>
+<!-- Coluna Lateral de Impacto na Grade & Resumo (5 Colunas) -->
+<div class="lg:col-span-5 flex flex-col gap-space-md">
+<!-- Banner de Validação Positiva em Destaque -->
+<div class="p-space-md bg-secondary-container/40 rounded-xl flex items-start gap-space-sm shadow-sm">
+<div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-secondary-container">Inscrição 100% Apta</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+                  Vagas disponíveis no limite pedagógico (4 restantes) e nenhum choque de horário com a grade ativa de <strong>Maria do Carmo Silva</strong>.
+                </p>
+</div>
+</div>
+<!-- Pré-visualização da Nova Grade Semanal da Participante -->
+<div class="p-space-lg bg-surface-container-low rounded-2xl flex flex-col gap-space-md shadow-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">calendar_view_week</span>
+<span class="font-headline-sm text-headline-sm text-primary">Nova Grade Semanal Projetada</span>
+</div>
+<span class="font-label-sm bg-primary-container text-on-primary px-2 py-0.5 rounded-full">4 Atividades</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Visualização consolidada dos horários da participante considerando a efetivação desta nova oficina.
+              </p>
+<!-- Timeline dos Dias da Semana -->
+<div class="flex flex-col gap-space-sm">
+<!-- Segunda-feira (NOVA OFICINA) -->
+<div class="p-space-sm bg-secondary-container/30 rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-16 flex flex-col items-center justify-center py-1 bg-surface-container-lowest rounded-md">
+<span class="font-label-sm font-bold text-primary">SEG</span>
+<span class="font-label-sm text-secondary font-semibold">08:00</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary">Movimento e equilíbrio</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sala de Movimento • Rafael Lima</span>
+</div>
+</div>
+<span class="bg-secondary text-on-secondary font-label-sm px-2 py-0.5 rounded-full font-bold">NOVA</span>
+</div>
+<!-- Terça-feira (JÁ ATIVA) -->
+<div class="p-space-sm bg-surface-container-lowest rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-16 flex flex-col items-center justify-center py-1 bg-surface-container rounded-md">
+<span class="font-label-sm font-bold text-on-surface">TER</span>
+<span class="font-label-sm text-on-surface-variant">09:00</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface">Dança Sênior</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Pátio Ipê Amarelo • Danilo</span>
+</div>
+</div>
+<span class="text-on-surface-variant font-label-sm">Existente</span>
+</div>
+<!-- Quarta-feira (NOVA + EXISTENTE) -->
+<div class="flex flex-col gap-1">
+<!-- Nova (08:00) -->
+<div class="p-space-sm bg-secondary-container/30 rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-16 flex flex-col items-center justify-center py-1 bg-surface-container-lowest rounded-md">
+<span class="font-label-sm font-bold text-primary">QUA</span>
+<span class="font-label-sm text-secondary font-semibold">08:00</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary">Movimento e equilíbrio</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sala de Movimento • Rafael Lima</span>
+</div>
+</div>
+<span class="bg-secondary text-on-secondary font-label-sm px-2 py-0.5 rounded-full font-bold">NOVA</span>
+</div>
+<!-- Existente (14:00) -->
+<div class="p-space-sm bg-surface-container-lowest rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-16 flex flex-col items-center justify-center py-1 bg-surface-container rounded-md">
+<span class="font-label-sm font-bold text-on-surface">QUA</span>
+<span class="font-label-sm text-on-surface-variant">14:00</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface">Memória em roda</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sala de Dinâmica • Dra. Luiza</span>
+</div>
+</div>
+<span class="text-on-surface-variant font-label-sm">Existente</span>
+</div>
+</div>
+<!-- Quinta-feira (JÁ ATIVA) -->
+<div class="p-space-sm bg-surface-container-lowest rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-16 flex flex-col items-center justify-center py-1 bg-surface-container rounded-md">
+<span class="font-label-sm font-bold text-on-surface">QUI</span>
+<span class="font-label-sm text-on-surface-variant">09:00</span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface">Coral Vozes do Ipê</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Auditório Central • Maestro Silas</span>
+</div>
+</div>
+<span class="text-on-surface-variant font-label-sm">Existente</span>
+</div>
+</div>
+<!-- Indicador de Frequência e Compromisso Comunitário -->
+<div class="pt-space-sm flex items-center justify-between text-on-surface-variant font-body-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">trending_up</span> Carga Horária Semanal:
+                </span>
+<span class="font-headline-sm text-headline-sm text-primary">6 horas / semana</span>
+</div>
+</div>
+<!-- Card de Política de Convivência e Acolhimento -->
+<div class="p-space-md bg-surface-container-lowest rounded-xl flex items-center gap-space-md shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[28px] shrink-0">spa</span>
+<div class="flex flex-col">
+<span class="font-label-lg text-primary">Compromisso e Assiduidade</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                  Ausências consecutivas superiores a 3 encontros sem justificativa socioassistencial acionam busca ativa da equipe de referência.
+                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Modal Footer (Actions Bar) -->
+<div class="px-space-lg py-space-md bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-md">
+<!-- Nota de Governança Municipal e SUAS -->
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-left">
+<span class="material-symbols-outlined text-[18px] text-primary">gavel</span>
+<span>A inscrição reserva a vaga imediatamente no sistema SUAS e atualiza a lista de chamada do oficineiro.</span>
+</div>
+<!-- Botões de Ação -->
+<div class="flex items-center gap-space-sm w-full sm:w-auto justify-end">
+<button class="w-full sm:w-auto px-space-lg py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-primary font-label-lg transition-colors flex items-center justify-center gap-1.5" type="button">
+<span>Cancelar</span>
+</button>
+<button class="w-full sm:w-auto px-space-xl py-2.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-lg transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-space-xs" type="button">
+<span class="material-symbols-outlined text-[20px]">check</span>
+<span>Confirmar Inscrição</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div></main><footer class="w-full bg-surface-container-low py-space-md px-space-xl text-center"><div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant"><span>© 2025 SGCV - Centro de Convivência Ipê • Secretaria de Assistência Social de Arcoverde-PE</span><span class="font-label-sm text-label-sm text-primary">Versão 2.4.0 • Sistema SUAS Municipal</span></div></footer></div></body></html>

@@ -1,0 +1,208 @@
+import { describe, it, expect, beforeAll } from 'vitest';
+import request from 'supertest';
+import bcrypt from 'bcryptjs';
+import { app } from '../src/app.js';
+import { db } from '../src/db.js';
+
+const password = 'password-test-123';
+const accounts = [
+  ['Direção de teste', 'director@test.local', 'Direção'],
+  ['Oficineiro de teste', 'instructor@test.local', 'Oficineiro'],
+  ['Profissional de saúde de teste', 'health@test.local', 'Profissional de Saúde'],
+];
+
+beforeAll(() => {
+  const insertUser = db.prepare('INSERT INTO usuario (nome,email,senha_hash,perfil,ativo) VALUES (?,?,?,?,1)');
+  for (const [name, email, profile] of accounts) {
+    insertUser.run(name, email, bcrypt.hashSync(password, 4), profile);
+  }
+});
+
+async function login(email = 'director@test.local', senha = password) {
+  const response = await request(app).post('/api/auth/login').send({ email, senha });
+  return response.body.token;
+}
+
+async function createParticipant(token) {
+  return request(app).post('/api/idosos').set('Authorization', `Bearer ${token}`).send({
+    nome: 'Participante de teste',
+    data_nascimento: '1950-05-10',
+    contatos_emergencia: '11988887777',
+    telefone: '11999990000',
+    endereco: 'Rua de teste, 10',
+    responsavel: { nome: 'Responsável de teste', telefone: '11988887777', email: '', vinculo: 'Filha' },
+  });
+}
+
+describe('SGCV API', () => {
+  it('rejeita login inválido', async () => {
+    const response = await request(app).post('/api/auth/login').send({ email: 'director@test.local', senha: 'errada' });
+    expect(response.status).toBe(401);
+  });
+
+  it('health responde', async () => {
+    const response = await request(app).get('/api/health');
+    expect(response.status).toBe(200);
+    expect(response.body.status).toBe('ok');
+  });
+
+  it('bloqueia rota direta sem perfil', async () => {
+    const response = await request(app).get('/api/usuarios');
+    expect(response.status).toBe(401);
+  });
+
+  it('Direção acessa usuários', async () => {
+    const token = await login();
+    const response = await request(app).get('/api/usuarios').set('Authorization', `Bearer ${token}`);
+    expect(response.status).toBe(200);
+    expect(response.body).toHaveLength(3);
+    const director = response.body.find((user) => user.email === 'director@test.local');
+    expect(director.ultimo_acesso).toEqual(expect.any(String));
+    expect(director.acessos[0].data_acesso).toBe(director.ultimo_acesso);
+  });
+
+  it('valida dados inválidos no backend', async () => {
+    const token = await login();
+    const response = await request(app).post('/api/idosos').set('Authorization', `Bearer ${token}`).send({ nome: '', data_nascimento: '2026' });
+    expect(response.status).toBe(400);
+  });
+
+  it('preserva telefone e contato de emergência no cadastro e edição', async () => {
+    const token = await login();
+    const created = await createParticipant(token);
+    expect(created.status).toBe(201);
+    const id = created.body.id_idoso;
+
+    const fetched = await request(app).get(`/api/idosos/${id}`).set('Authorization', `Bearer ${token}`);
+    expect(fetched.body.telefone).toBe('11999990000');
+    expect(fetched.body.endereco).toBe('Rua de teste, 10');
+    expect(fetched.body.responsaveis[0]).toMatchObject({ nome: 'Responsável de teste', telefone: '11988887777' });
+
+    const listed = await request(app).get('/api/idosos').set('Authorization', `Bearer ${token}`);
+    expect(listed.body.find((idoso) => idoso.id_idoso === id)).toMatchObject({
+      telefone: '11999990000',
+      responsaveis: [{ nome: 'Responsável de teste', telefone: '11988887777' }],
+    });
+
+    const updated = await request(app).patch(`/api/idosos/${id}`).set('Authorization', `Bearer ${token}`).send({
+      nome: 'Participante atualizado',
+      contatos_emergencia: '11977776666',
+      telefone: '11966665555',
+      endereco: 'Rua atualizada, 20',
+      situacao: 'ativo',
+      responsavel: { nome: 'Contato atualizado', telefone: '11977776666', email: '', vinculo: 'Filho' },
+    });
+    expect(updated.status).toBe(200);
+    const refetched = await request(app).get(`/api/idosos/${id}`).set('Authorization', `Bearer ${token}`);
+    expect(refetched.body.telefone).toBe('11966665555');
+    expect(refetched.body.endereco).toBe('Rua atualizada, 20');
+    expect(refetched.body.responsaveis[0]).toMatchObject({ nome: 'Contato atualizado', telefone: '11977776666' });
+  });
+
+  it('persiste oficinas, inscrições, chamadas, eventos e configurações', async () => {
+    const token = await login();
+    const instructorId = db.prepare("SELECT id_usuario FROM usuario WHERE email='instructor@test.local'").get().id_usuario;
+    const participant = await createParticipant(token);
+    const participantId = participant.body.id_idoso;
+
+    const createdWorkshop = await request(app).post('/api/oficinas').set('Authorization', `Bearer ${token}`).send({
+      nome: 'Oficina de teste',
+      descricao: 'Atividade de teste',
+      capacidade_maxima: 5,
+      id_oficineiro: instructorId,
+      horarios: [{ dia_semana: 1, hora_inicio: '10:00', hora_fim: '11:00' }],
+    });
+    expect(createdWorkshop.status).toBe(201);
+    const workshopId = createdWorkshop.body.id_oficina;
+
+    const workshops = await request(app).get('/api/oficinas').set('Authorization', `Bearer ${token}`);
+    expect(workshops.body.find((workshop) => workshop.id_oficina === workshopId).horarios).toEqual([
+      { dia_semana: 1, hora_inicio: '10:00', hora_fim: '11:00' },
+    ]);
+
+    const enrollment = await request(app).post('/api/inscricoes').set('Authorization', `Bearer ${token}`).send({
+      id_idoso: participantId,
+      id_oficina: workshopId,
+      data_matricula: '2026-05-20',
+    });
+    expect(enrollment.status).toBe(201);
+    const enrollments = await request(app).get('/api/inscricoes').set('Authorization', `Bearer ${token}`);
+    expect(enrollments.body[0]).toMatchObject({ id_idoso: participantId, id_oficina: workshopId, status: 'ativa' });
+
+    const attendance = await request(app).post('/api/frequencias').set('Authorization', `Bearer ${token}`).send({
+      id_idoso: participantId,
+      id_oficina: workshopId,
+      data_registro: '2026-05-21',
+      status: 'presente',
+    });
+    expect(attendance.status).toBe(200);
+    const attendanceList = await request(app).get(`/api/frequencias?id_oficina=${workshopId}`).set('Authorization', `Bearer ${token}`);
+    expect(attendanceList.body[0]).toMatchObject({ id_idoso: participantId, status: 'presente' });
+
+    const event = await request(app).post('/api/eventos').set('Authorization', `Bearer ${token}`).send({
+      nome: 'Evento de teste',
+      data_evento: '2026-05-22',
+      hora_inicio: '14:00',
+      hora_fim: '15:00',
+    });
+    expect(event.status).toBe(201);
+    const editedEvent = await request(app).patch(`/api/eventos/${event.body.id_evento}`).set('Authorization', `Bearer ${token}`).send({ nome: 'Evento atualizado' });
+    expect(editedEvent.body.nome).toBe('Evento atualizado');
+
+    const setting = await request(app).put('/api/configuracoes/faltas').set('Authorization', `Bearer ${token}`).send({ limite: 4 });
+    expect(setting.body.limite).toBe(4);
+    const settingRead = await request(app).get('/api/configuracoes/faltas').set('Authorization', `Bearer ${token}`);
+    expect(settingRead.body.limite).toBe(4);
+  });
+
+  it('persiste ocorrências, providências e comunicações com responsáveis', async () => {
+    const directorToken = await login();
+    const healthToken = await login('health@test.local');
+    const participant = await createParticipant(directorToken);
+    const responsibleId = db.prepare('SELECT id_responsavel FROM responsavel WHERE id_idoso=?').get(participant.body.id_idoso).id_responsavel;
+
+    const occurrence = await request(app).post('/api/ocorrencias').set('Authorization', `Bearer ${healthToken}`).send({
+      id_idoso: participant.body.id_idoso,
+      tipo: 'Acompanhamento',
+      data_ocorrencia: '2026-05-22T09:00:00.000Z',
+      descricao: 'Registro de atendimento de teste.',
+    });
+    expect(occurrence.status).toBe(201);
+
+    const savedAction = await request(app).post(`/api/ocorrencias/${occurrence.body.id_ocorrencia}/providencias`)
+      .set('Authorization', `Bearer ${healthToken}`)
+      .send({ descricao: 'Contato realizado com o responsável.', encerrar: true });
+    expect(savedAction.status).toBe(200);
+    const occurrences = await request(app).get('/api/ocorrencias').set('Authorization', `Bearer ${directorToken}`);
+    expect(occurrences.body[0]).toMatchObject({
+      id_ocorrencia: occurrence.body.id_ocorrencia,
+      resolvida: 1,
+      providencia: 'Contato realizado com o responsável.',
+    });
+
+    const communication = await request(app).post('/api/comunicacoes').set('Authorization', `Bearer ${directorToken}`).send({
+      id_responsavel: responsibleId,
+      data_comunicacao: '2026-05-22T10:00:00.000Z',
+      meio_utilizado: 'Telefone',
+      motivo: 'Acompanhamento do participante.',
+    });
+    expect(communication.status).toBe(201);
+    const communications = await request(app).get('/api/comunicacoes').set('Authorization', `Bearer ${directorToken}`);
+    expect(communications.body[0]).toMatchObject({
+      id_responsavel: responsibleId,
+      participante: 'Participante de teste',
+      meio_utilizado: 'Telefone',
+    });
+  });
+
+  it('Profissional de saúde não registra frequências', async () => {
+    const token = await login('health@test.local');
+    const response = await request(app).post('/api/frequencias').set('Authorization', `Bearer ${token}`).send({
+      id_idoso: 1,
+      id_oficina: 1,
+      data_registro: '2026-12-04',
+      status: 'presente',
+    });
+    expect(response.status).toBe(403);
+  });
+});

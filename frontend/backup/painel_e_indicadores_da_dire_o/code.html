@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"inverse-primary":"#96d2c4","surface-dim":"#cfdaf2","on-error-container":"#93000a","inverse-on-surface":"#ecf1ff","secondary-fixed":"#97f5cc","tertiary":"#552300","on-secondary-container":"#007353","secondary":"#006c4e","on-primary-container":"#87c2b4","inverse-surface":"#263143","surface-variant":"#d8e3fb","surface-container-lowest":"#ffffff","primary-fixed-dim":"#96d2c4","tertiary-container":"#783400","surface":"#f9f9ff","on-primary":"#ffffff","error-container":"#ffdad6","surface-container":"#e7eeff","surface-container-highest":"#d8e3fb","on-secondary-fixed":"#002115","background":"#f9f9ff","on-tertiary-fixed":"#331200","error":"#ba1a1a","outline-variant":"#bfc9c5","on-background":"#111c2d","primary-container":"#0f5146","on-secondary":"#ffffff","outline":"#707976","surface-tint":"#2c685c","on-primary-fixed-variant":"#0d5045","tertiary-fixed-dim":"#ffb68e","surface-bright":"#f9f9ff","on-surface":"#111c2d","primary-fixed":"#b2efdf","primary":"#003930","surface-container-high":"#dee8ff","on-surface-variant":"#404946","on-tertiary":"#ffffff","on-secondary-fixed-variant":"#00513a","tertiary-fixed":"#ffdbca","secondary-fixed-dim":"#7bd8b1","secondary-container":"#97f5cc","on-error":"#ffffff","on-tertiary-container":"#ff9f68","surface-container-low":"#f0f3ff","on-tertiary-fixed-variant":"#763300","on-primary-fixed":"#00201b"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-sm":"0.5rem","space-xs":"0.25rem","space-md":"1rem","space-xl":"2rem","space-lg":"1.5rem","margin":"2rem","gutter-mobile":"1rem","gutter":"1.5rem","margin-mobile":"1rem"},"fontFamily":{"body-md":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"display":["Plus Jakarta Sans"]},"fontSize":{"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"600"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"headline-sm":["16px",{"lineHeight":"24px","fontWeight":"600"}],"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"500"}],"headline-lg-mobile":["22px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"display":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between"><div class="flex flex-col"><div class="h-16 px-space-lg flex items-center gap-space-sm bg-surface-container-low"><div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary"><span class="material-symbols-outlined text-[24px]">forest</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary leading-tight">SGCV</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-none">CC Ipê • Arcoverde-PE</span></div></div><div class="px-space-md py-space-sm"><div class="bg-secondary-container/30 px-space-sm py-space-xs rounded-lg flex items-center gap-space-xs mb-space-sm"><span class="material-symbols-outlined text-secondary text-[18px]">spa</span><span class="font-label-sm text-label-sm text-on-secondary-container font-semibold">Vínculos e Convivência</span></div></div><nav class="flex flex-col gap-space-xs px-space-md flex-1" data-active-classes="bg-primary-container text-on-primary font-label-lg rounded-lg shadow-sm"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="indicadores-painel" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span class="font-label-lg text-label-lg">Indicadores / Painel</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="participantes" href="#"><span class="material-symbols-outlined text-[20px]">diversity_1</span><span class="font-label-lg text-label-lg">Participantes</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="oficinas-e-atividades" href="#"><span class="material-symbols-outlined text-[20px]">palette</span><span class="font-label-lg text-label-lg">Oficinas e Atividades</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="calendario" href="#"><span class="material-symbols-outlined text-[20px]">calendar_month</span><span class="font-label-lg text-label-lg">Calendário</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="ocorrencias-de-saude" href="#"><span class="material-symbols-outlined text-[20px]">medical_services</span><span class="font-label-lg text-label-lg">Ocorrências de Saúde</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="equipe-e-acessos" href="#"><span class="material-symbols-outlined text-[20px]">badge</span><span class="font-label-lg text-label-lg">Equipe e Acessos</span></a></nav></div><div class="p-space-md bg-surface-container-low/60 m-space-md rounded-xl flex flex-col gap-space-xs"><div class="flex items-center gap-space-xs text-secondary"><span class="material-symbols-outlined text-[16px]">verified_user</span><span class="font-label-sm text-label-sm font-semibold">Rede SUAS Protegida</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">Dados socioassistenciais tratados sob sigilo ético e LGPD.</p></div></aside><div class="pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md"><span class="font-label-md text-label-md text-on-surface-variant bg-surface-container px-space-sm py-space-xs rounded-full">Unidade Arcoverde / Polo Centro</span></div><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm pl-space-md"><div class="flex flex-col text-right"><span class="font-label-lg text-label-lg text-on-surface leading-tight">Helena Duarte</span><div class="flex items-center gap-space-xs justify-end"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Direção • Ativa</span></div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 px-space-xl pb-space-xl bg-surface flex-1"><div class="flex flex-col w-full">
+<!-- Breadcrumbs & Meta header row -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-space-md gap-space-xs">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<span>Centro de Convivência Ipê</span>
+<span>/</span>
+<span>Arcoverde–PE</span>
+<span>/</span>
+<span class="text-secondary font-semibold">Direção e Gestão SUAS</span>
+</div>
+<div class="flex items-center gap-space-sm text-on-surface-variant font-label-sm text-label-sm">
+<span class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+        Atualizado hoje às 11:42
+      </span>
+<span class="hidden sm:inline">•</span>
+<span class="hidden sm:inline">Vínculos e Convivência</span>
+</div>
+</div>
+<!-- Main View Title & Primary Controls -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md pb-space-lg">
+<div class="flex flex-col">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Painel de Gestão e Indicadores</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+        Visão geral da convivência, assiduidade e segurança dos participantes • Centro de Convivência Ipê
+      </p>
+</div>
+<!-- Actions / Period Selector -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="relative inline-flex items-center">
+<button class="h-10 px-space-md bg-surface-container-lowest text-on-surface font-label-md text-label-md rounded-lg shadow-sm hover:bg-surface-container-low transition-colors flex items-center gap-space-sm cursor-pointer" id="periodMenuBtn">
+<span class="material-symbols-outlined text-[18px] text-secondary">calendar_today</span>
+<span>Novembro de 2026</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">expand_more</span>
+</button>
+</div>
+<button class="h-10 px-space-md bg-primary-container text-on-primary font-label-md text-label-md rounded-lg shadow-sm hover:opacity-95 transition-all flex items-center gap-space-xs cursor-pointer active:scale-[0.98]">
+<span class="material-symbols-outlined text-[18px]">description</span>
+<span>Exportar Relatório Mensal</span>
+</button>
+</div>
+</div>
+<!-- KPI Row: 5 Cards (RF-22 / RF-23 / RF-24) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md mb-space-lg">
+<!-- Card 1: Participantes Ativos -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between transition-all hover:shadow-md">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wide text-on-surface-variant">Participantes Ativos</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[18px]">group</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold">116</span>
+<span class="font-label-md text-label-md text-secondary font-medium">idosos ativos</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+          128 cadastrados <span class="text-outline-variant">•</span> 9 inativos <span class="text-outline-variant">•</span> 3 desligados
+        </p>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span class="text-secondary font-semibold">90.6% de retenção</span>
+<span class="text-[11px] bg-secondary-container/40 text-on-secondary-container px-1.5 py-0.5 rounded">SUAS Polo 01</span>
+</div>
+</div>
+<!-- Card 2: Frequência Média Geral -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between transition-all hover:shadow-md">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wide text-on-surface-variant">Frequência Média</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[18px]">how_to_reg</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold">84,5%</span>
+<span class="font-label-sm text-label-sm text-secondary font-semibold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>+2,4%
+          </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+          Referência comparada a Outubro (82,1%)
+        </p>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span class="text-on-surface">Meta pactuada: 80%</span>
+<span class="text-secondary font-semibold">Acima da meta</span>
+</div>
+</div>
+<!-- Card 3: Ocupação das Oficinas -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between transition-all hover:shadow-md">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wide text-on-surface-variant">Ocupação Oficinas</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[18px]">pie_chart</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold">82%</span>
+<span class="font-label-md text-label-md text-on-surface-variant">vagas ativas</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+          115 ocupadas de 140 disponíveis
+        </p>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>25 vagas livres</span>
+<span class="text-tertiary-container font-semibold">1 turma lotada</span>
+</div>
+</div>
+<!-- Card 4: Sinalização de Faltas (Alerta Suave Âmbar) -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between transition-all hover:shadow-md">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wide text-on-surface-variant">Sinalização de Faltas</span>
+<div class="w-8 h-8 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary-container">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-tertiary-container font-bold">3 idosos</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+          Com 3 ou mais faltas seguidas sem justificativa
+        </p>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-tertiary font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container animate-pulse"></span>
+          Requer contato familiar
+        </span>
+<a class="text-primary-container font-bold hover:underline" href="#alerta-faltas">Ver lista</a>
+</div>
+</div>
+<!-- Card 5: Ocorrências no Mês -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between transition-all hover:shadow-md">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wide text-on-surface-variant">Ocorrências no Mês</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[18px]">medical_services</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold">7</span>
+<span class="font-label-md text-label-md text-on-surface-variant">registradas</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+          2 em acompanhamento <span class="text-outline-variant">•</span> 5 encerradas
+        </p>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span class="text-secondary font-semibold">100% acolhidas</span>
+<a class="text-primary-container font-bold hover:underline" href="#ocorrencias-recentes">Detalhes</a>
+</div>
+</div>
+</div>
+<!-- Seção de Destaque / Alerta Crítico: Sinalização Preventiva de Faltas (RN-07 / RF-24) -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg mb-space-lg transition-shadow" id="alerta-faltas">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm pb-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed text-tertiary-container flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[22px]">contact_phone</span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs flex-wrap">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">
+              Sinalização Preventiva de Faltas Consecutivas
+            </h2>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-tertiary-fixed text-tertiary-container font-bold">
+              3 Casos Prioritários
+            </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+            Participantes ausentes por três encontros sucessivos sem justificativa comunicada pela família.
+          </p>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="h-9 px-space-md rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-colors flex items-center gap-space-xs cursor-pointer" id="configLimiteBtn">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">tune</span>
+<span>Configurar Limite (RN-07)</span>
+</button>
+</div>
+</div>
+<!-- Tabela Acolhedora de Contato Familiar -->
+<div class="overflow-x-auto -mx-space-lg px-space-lg">
+<table class="w-full text-left">
+<thead>
+<tr class="text-on-surface-variant font-label-sm text-label-sm bg-surface-container-low/70 rounded-lg">
+<th class="py-space-sm px-space-md rounded-l-lg">Participante &amp; Oficina</th>
+<th class="py-space-sm px-space-md">Faltas Seguidas</th>
+<th class="py-space-sm px-space-md">Responsável Familiar / Emergência</th>
+<th class="py-space-sm px-space-md">Último Contato Realizado</th>
+<th class="py-space-sm px-space-md text-right rounded-r-lg">Ações Recomendadas</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-transparent font-body-sm text-body-sm">
+<!-- Row 1: José Antônio Santos -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">José Antônio Santos</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-1.5 py-0.5 rounded">74 anos</span>
+</div>
+<span class="text-on-surface-variant text-[13px] flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[15px] text-secondary">self_improvement</span>
+                  Oficina: Movimento e equilíbrio (Seg / Qua)
+                </span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-tertiary-container font-bold">
+                  3 faltas
+                </span>
+<span class="text-[12px] text-on-surface-variant">(11/11, 13/11, 18/11)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Ana Santos <span class="text-on-surface-variant font-normal">(filha)</span></span>
+<span class="text-[13px] text-on-surface-variant font-mono flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">call</span> (87) 99730-1148
+                </span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="text-on-surface-variant text-[13px] italic">Nenhuma tentativa recente</span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="h-8 px-space-sm rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm hover:opacity-95 transition-all flex items-center gap-1 cursor-pointer" onclick="openModalContato('José Antônio Santos', 'Ana Santos (filha)', '(87) 99730-1148')">
+<span class="material-symbols-outlined text-[16px]">call</span>
+<span>Registrar Contato</span>
+</button>
+<button class="h-8 px-space-sm rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-colors flex items-center gap-1 cursor-pointer">
+<span class="material-symbols-outlined text-[16px]">history</span>
+<span>Ver Histórico</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Maria das Dores Lima -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Maria das Dores Lima</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-1.5 py-0.5 rounded">69 anos</span>
+</div>
+<span class="text-on-surface-variant text-[13px] flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[15px] text-secondary">psychology</span>
+                  Oficina: Memória em roda (Ter / Qui)
+                </span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-tertiary-container font-bold">
+                  3 faltas
+                </span>
+<span class="text-[12px] text-on-surface-variant">(12/11, 17/11, 19/11)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Carlos Lima <span class="text-on-surface-variant font-normal">(filho)</span></span>
+<span class="text-[13px] text-on-surface-variant font-mono flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">call</span> (87) 99612-4411
+                </span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="text-[13px] text-on-surface">19/11 às 16:30</span>
+<span class="text-on-surface-variant text-[12px]">Caixa postal / reiteração</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="h-8 px-space-sm rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm hover:opacity-95 transition-all flex items-center gap-1 cursor-pointer" onclick="openModalContato('Maria das Dores Lima', 'Carlos Lima (filho)', '(87) 99612-4411')">
+<span class="material-symbols-outlined text-[16px]">call</span>
+<span>Registrar Contato</span>
+</button>
+<button class="h-8 px-space-sm rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-colors flex items-center gap-1 cursor-pointer">
+<span class="material-symbols-outlined text-[16px]">history</span>
+<span>Ver Histórico</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Manoel Severino Bezerra -->
+<tr class="hover:bg-surface-container-low/40 transition-colors">
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Manoel Severino Bezerra</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-1.5 py-0.5 rounded">81 anos</span>
+</div>
+<span class="text-on-surface-variant text-[13px] flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[15px] text-secondary">palette</span>
+                  Oficina: Artesanato criativo (Seg / Qua)
+                </span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-tertiary-container font-bold">
+                  4 faltas
+                </span>
+<span class="text-[12px] text-on-surface-variant">(06/11 a 18/11)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface">Francisca Bezerra <span class="text-on-surface-variant font-normal">(esposa)</span></span>
+<span class="text-[13px] text-on-surface-variant font-mono flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">call</span> (87) 98845-0912
+                </span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="text-[13px] text-secondary font-medium">14/11 • Atendido</span>
+<span class="text-on-surface-variant text-[12px]">Consulta médica agendada</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="h-8 px-space-sm rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm hover:opacity-95 transition-all flex items-center gap-1 cursor-pointer" onclick="openModalContato('Manoel Severino Bezerra', 'Francisca Bezerra (esposa)', '(87) 98845-0912')">
+<span class="material-symbols-outlined text-[16px]">call</span>
+<span>Registrar Contato</span>
+</button>
+<button class="h-8 px-space-sm rounded-lg bg-surface-container text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-colors flex items-center gap-1 cursor-pointer">
+<span class="material-symbols-outlined text-[16px]">history</span>
+<span>Ver Histórico</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Nota Informativa de Regra de Negócio (RN-07) -->
+<div class="mt-space-md pt-space-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm bg-surface-container-low/60 p-space-md rounded-xl">
+<div class="flex items-center gap-space-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[20px] flex-shrink-0">shield_with_heart</span>
+<p class="font-body-sm text-body-sm leading-relaxed">
+<span class="font-semibold text-on-surface">Regra SUAS [RN-07]:</span> Alerta automático engatilhado quando o participante atinge <strong>3 faltas consecutivas injustificadas</strong>. A ação visa acolhimento proativo e prevenção de rompimento do vínculo comunitário.
+        </p>
+</div>
+<span class="text-[11px] font-label-sm text-secondary bg-surface-container-lowest px-space-sm py-1 rounded shadow-sm whitespace-nowrap self-start sm:self-auto">
+        Limite Ativo: 3 faltas
+      </span>
+</div>
+</section>
+<!-- 2-Column Responsive Bento Layout: Ocupação (Esq) vs Ocorrências (Dir) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mb-space-lg">
+<!-- Coluna Esquerda: Taxa de Ocupação e Vagas por Oficina (7 colunas) -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Taxa de Ocupação e Vagas por Oficina</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Capacidade instalada, vagas preenchidas e status operacional atual</p>
+</div>
+<span class="font-label-sm text-label-sm text-on-secondary-container bg-secondary-container/40 px-space-sm py-1 rounded-full font-semibold">
+            115 / 140 preenchidas
+          </span>
+</div>
+<!-- Lista de Oficinas com barras de progresso elegantes -->
+<div class="flex flex-col gap-space-md mt-space-md">
+<!-- Item 1: Movimento e equilíbrio -->
+<div class="p-space-sm rounded-lg bg-surface-container-low/40 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Movimento e equilíbrio</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">• Rafael Lima</span>
+</div>
+<div class="flex items-center gap-space-sm text-body-sm">
+<span class="font-semibold text-on-surface">6 de 10 vagas</span>
+<span class="text-secondary font-label-sm text-label-sm bg-surface-container-lowest px-2 py-0.5 rounded shadow-xs">4 disponíveis (60%)</span>
+</div>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full transition-all duration-500" style="width: 60%"></div>
+</div>
+</div>
+<!-- Item 2: Artesanato criativo (Lotada) -->
+<div class="p-space-sm rounded-lg bg-surface-container-low/40 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-container"></span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Artesanato criativo</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">• Lúcia Melo</span>
+</div>
+<div class="flex items-center gap-space-sm text-body-sm">
+<span class="font-semibold text-on-surface">20 de 20 vagas</span>
+<span class="text-tertiary-container font-label-sm text-label-sm bg-tertiary-fixed px-2 py-0.5 rounded font-bold">Lotada (100%)</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden">
+<div class="bg-tertiary-container h-full rounded-full transition-all duration-500" style="width: 100%"></div>
+</div>
+</div>
+<!-- Item 3: Memória em roda -->
+<div class="p-space-sm rounded-lg bg-surface-container-low/40 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Memória em roda</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">• Rafael Lima</span>
+</div>
+<div class="flex items-center gap-space-sm text-body-sm">
+<span class="font-semibold text-on-surface">18 de 20 vagas</span>
+<span class="text-secondary font-label-sm text-label-sm bg-surface-container-lowest px-2 py-0.5 rounded shadow-xs">2 disponíveis (90%)</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full transition-all duration-500" style="width: 90%"></div>
+</div>
+</div>
+<!-- Item 4: Dança e convivência -->
+<div class="p-space-sm rounded-lg bg-surface-container-low/40 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Dança e convivência</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">• Beatriz Nunes</span>
+</div>
+<div class="flex items-center gap-space-sm text-body-sm">
+<span class="font-semibold text-on-surface">54 de 70 vagas</span>
+<span class="text-secondary font-label-sm text-label-sm bg-surface-container-lowest px-2 py-0.5 rounded shadow-xs">16 disponíveis (77%)</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full transition-all duration-500" style="width: 77%"></div>
+</div>
+</div>
+<!-- Item 5: Horta e saberes (Planejada) -->
+<div class="p-space-sm rounded-lg bg-surface-container-low/40 hover:bg-surface-container-low transition-colors">
+<div class="flex items-center justify-between mb-1.5">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-outline-variant"></span>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Horta e saberes</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">• Lúcia Melo</span>
+</div>
+<div class="flex items-center gap-space-sm text-body-sm">
+<span class="font-semibold text-on-surface">0 de 15 vagas</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm bg-surface-container px-2 py-0.5 rounded">Planejada (Início Dezembro)</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-md flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Distribuição balanceada por educador social</span>
+<button class="text-primary-container font-bold hover:underline flex items-center gap-1 cursor-pointer">
+<span>Ver mapa de salas</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Coluna Direita: Últimas Ocorrências e Providências Adotadas (5 colunas) -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col justify-between" id="ocorrencias-recentes">
+<div>
+<div class="flex items-center justify-between pb-space-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Últimas Ocorrências de Saúde</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Protocolos de segurança e acolhimento em atividade</p>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold bg-surface-container px-space-sm py-1 rounded-full">
+            7 no mês
+          </span>
+</div>
+<div class="flex flex-col gap-space-md mt-space-md">
+<!-- Ocorrência 1 (Em acompanhamento) -->
+<div class="p-space-md rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors">
+<div class="flex items-start justify-between gap-space-xs mb-1">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">Mal-estar postural com tontura leve</span>
+<span class="text-[12px] text-on-surface-variant">21/11/2026 • 10:15 • Movimento e equilíbrio</span>
+</div>
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-tertiary-container font-semibold whitespace-nowrap">
+                Em acompanhamento
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface mt-1.5 leading-relaxed">
+<strong>Participante:</strong> D. Maria de Lourdes (72a). Queixou-se de vertigem ao iniciar alongamento. Pressão aferida (13x8).
+            </p>
+<div class="mt-2 pt-2 text-[12px] text-secondary font-medium flex items-start gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary flex-shrink-0">check_circle</span>
+<span><strong>Providência:</strong> Acolhida na sala de repouso, hidratação. Filho buscou às 11:00. Orientada avaliação na UBS.</span>
+</div>
+</div>
+<!-- Ocorrência 2 (Encerrada) -->
+<div class="p-space-md rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors">
+<div class="flex items-start justify-between gap-space-xs mb-1">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">Desequilíbrio sem queda / escoriação</span>
+<span class="text-[12px] text-on-surface-variant">17/11/2026 • 14:40 • Dança e convivência</span>
+</div>
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-secondary-container/40 text-on-secondary-container font-semibold whitespace-nowrap">
+                Encerrada
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface mt-1.5 leading-relaxed">
+<strong>Participante:</strong> Sr. Severino Ramos (79a). Tropeçou no tapete de entrada do salão. Apoiado imediatamente pelo educador.
+            </p>
+<div class="mt-2 pt-2 text-[12px] text-on-surface-variant flex items-start gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary flex-shrink-0">task_alt</span>
+<span><strong>Providência:</strong> Tapete reposicionado e fixado. Família ciente via ligação telefônica. Retornou sem restrições.</span>
+</div>
+</div>
+<!-- Ocorrência 3 (Encerrada) -->
+<div class="p-space-md rounded-xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors">
+<div class="flex items-start justify-between gap-space-xs mb-1">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">Esquecimento de medicação contínua</span>
+<span class="text-[12px] text-on-surface-variant">12/11/2026 • 09:30 • Memória em roda</span>
+</div>
+<span class="px-2 py-0.5 rounded-full text-label-sm font-label-sm bg-secondary-container/40 text-on-secondary-container font-semibold whitespace-nowrap">
+                Encerrada
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface mt-1.5 leading-relaxed">
+<strong>Participante:</strong> D. Josefa Bezerra (68a). Sentiu palpitação decorrente de atraso do remédio anti-hipertensivo habitual.
+            </p>
+<div class="mt-2 pt-2 text-[12px] text-on-surface-variant flex items-start gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary flex-shrink-0">task_alt</span>
+<span><strong>Providência:</strong> Contato com a neta responsável que trouxe a dosagem. Sem novas queixas durante a roda.</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-md flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Triagem conjunta Saúde &amp; SUAS</span>
+<button class="text-primary-container font-bold hover:underline flex items-center gap-1 cursor-pointer">
+<span>Abrir livro de ocorrências</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Banner de Proteção de Dados e Integridade SUAS (LGPD & Segurança Ética) -->
+<div class="bg-surface-container-low/70 rounded-xl p-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container-lowest text-secondary flex items-center justify-center shadow-xs flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface font-semibold">Integridade e Sigilo Socioassistencial (Lei Geral de Proteção de Dados)</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+          Os dados de frequência, saúde e vínculos familiares são protegidos pelo Código de Ética Profissional do Serviço Social e legislações vigentes do SUAS. Acesso restrito e auditado da Direção Geral.
+        </p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm flex-shrink-0">
+<span class="text-[12px] font-label-sm text-secondary bg-surface-container-lowest px-space-sm py-1.5 rounded-lg shadow-xs flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span> Criptografia de ponta a ponta
+      </span>
+</div>
+</div>
+<!-- Modal Interativo de Registro de Contato Familiar -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-inverse-surface/40 backdrop-blur-xs hidden transition-opacity" id="modalContato">
+<div class="bg-surface-container-lowest rounded-xl shadow-xl w-full max-w-lg p-space-lg mx-space-md transform transition-all">
+<div class="flex items-center justify-between pb-space-sm border-b border-surface-container">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-lg bg-secondary-container/40 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">phone_in_talk</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Registrar Contato com Familiar</h3>
+</div>
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:bg-surface-container flex items-center justify-center cursor-pointer" onclick="closeModalContato()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="py-space-md flex flex-col gap-space-md">
+<div class="bg-surface-container-low p-space-sm rounded-lg">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase">Participante em acompanhamento</span>
+<p class="font-label-lg text-label-lg text-on-surface font-bold mt-0.5" id="modalNomeParticipante">Nome do Participante</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="modalDadosFamiliar">Familiar • Telefone</p>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Meio de Comunicação *</label>
+<select class="w-full h-10 px-space-sm rounded-lg bg-surface text-on-surface text-body-sm shadow-xs focus:ring-2 focus:ring-primary-container outline-hidden cursor-pointer" id="modalMeio">
+<option>Ligação Telefônica</option>
+<option>Mensagem WhatsApp</option>
+<option>Visita Domiciliar CRAS/CREAS</option>
+<option>Contato presencial no centro</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Motivo do Retorno / Justificativa Apresentada *</label>
+<textarea class="w-full p-space-sm rounded-lg bg-surface text-on-surface text-body-sm shadow-xs focus:ring-2 focus:ring-primary-container outline-hidden" id="modalMotivo" placeholder="Descreva brevemente o relato da família, condições de saúde ou agendamento de retorno..." rows="3"></textarea>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<input class="rounded text-primary-container cursor-pointer" id="modalJustificarFaltas" type="checkbox"/>
+<label class="cursor-pointer" for="modalJustificarFaltas">Converter as 3 faltas em "Ausências Justificadas"</label>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-sm border-t border-surface-container">
+<button class="h-10 px-space-md rounded-lg text-on-surface-variant hover:bg-surface-container font-label-md text-label-md cursor-pointer" onclick="closeModalContato()">
+          Cancelar
+        </button>
+<button class="h-10 px-space-md rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:opacity-95 shadow-sm cursor-pointer flex items-center gap-1" onclick="salvarContato()">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Salvar Registro</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Modal de Configuração de Limite de Faltas (RN-07) -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-inverse-surface/40 backdrop-blur-xs hidden transition-opacity" id="modalConfigLimite">
+<div class="bg-surface-container-lowest rounded-xl shadow-xl w-full max-w-md p-space-lg mx-space-md">
+<div class="flex items-center justify-between pb-space-sm border-b border-surface-container">
+<div class="flex items-center gap-space-xs">
+<div class="w-8 h-8 rounded-lg bg-surface-container text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Parâmetro de Regra [RN-07]</h3>
+</div>
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:bg-surface-container flex items-center justify-center cursor-pointer" onclick="closeConfigLimite()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="py-space-md flex flex-col gap-space-md">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Defina o número consecutivo de faltas sem justificativa necessárias para acionar o sinalizador de busca ativa familiar:
+        </p>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Gatilho de faltas sucessivas</label>
+<div class="flex items-center gap-space-sm">
+<input class="w-20 h-10 px-space-sm text-center font-bold text-headline-sm rounded-lg bg-surface text-on-surface shadow-xs focus:ring-2 focus:ring-primary-container outline-hidden" id="inputLimiteFaltas" max="6" min="2" type="number" value="3"/>
+<span class="font-body-sm text-body-sm text-on-surface">faltas consecutivas</span>
+</div>
+<span class="font-body-sm text-[12px] text-on-surface-variant mt-1 block">Padrão recomendado pela Secretaria de Assistência Social: 3 faltas.</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-sm border-t border-surface-container">
+<button class="h-10 px-space-md rounded-lg text-on-surface-variant hover:bg-surface-container font-label-md text-label-md cursor-pointer" onclick="closeConfigLimite()">
+          Cancelar
+        </button>
+<button class="h-10 px-space-md rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:opacity-95 shadow-sm cursor-pointer" onclick="salvarConfigLimite()">
+          Atualizar Regra
+        </button>
+</div>
+</div>
+</div>
+<script>
+    // Gerenciamento de Modais e Interações
+    function openModalContato(nome, familiar, fone) {
+      document.getElementById('modalNomeParticipante').innerText = nome;
+      document.getElementById('modalDadosFamiliar').innerText = familiar + ' • ' + fone;
+      document.getElementById('modalMotivo').value = '';
+      document.getElementById('modalJustificarFaltas').checked = false;
+      document.getElementById('modalContato').classList.remove('hidden');
+    }
+
+    function closeModalContato() {
+      document.getElementById('modalContato').classList.add('hidden');
+    }
+
+    function salvarContato() {
+      const motivo = document.getElementById('modalMotivo').value;
+      if (!motivo.trim()) {
+        alert('Por favor, informe um breve resumo do contato com a família.');
+        return;
+      }
+      alert('Contato socioassistencial registrado com sucesso no prontuário do participante!');
+      closeModalContato();
+    }
+
+    const configBtn = document.getElementById('configLimiteBtn');
+    if (configBtn) {
+      configBtn.addEventListener('click', function() {
+        document.getElementById('modalConfigLimite').classList.remove('hidden');
+      });
+    }
+
+    function closeConfigLimite() {
+      document.getElementById('modalConfigLimite').classList.add('hidden');
+    }
+
+    function salvarConfigLimite() {
+      const val = document.getElementById('inputLimiteFaltas').value;
+      alert('Regra atualizada com sucesso! Novo gatilho de sinalização: ' + val + ' faltas consecutivas.');
+      closeConfigLimite();
+    }
+  </script>
+</div></main><footer class="w-full bg-surface-container-low py-space-md px-space-xl text-center"><div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant"><span>© 2025 SGCV - Centro de Convivência Ipê • Secretaria de Assistência Social de Arcoverde-PE</span><span class="font-label-sm text-label-sm text-primary">Versão 2.4.0 • Sistema SUAS Municipal</span></div></footer></div></body></html>

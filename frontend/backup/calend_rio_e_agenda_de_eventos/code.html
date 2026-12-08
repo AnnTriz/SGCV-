@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"inverse-primary":"#96d2c4","surface-dim":"#cfdaf2","on-error-container":"#93000a","inverse-on-surface":"#ecf1ff","secondary-fixed":"#97f5cc","tertiary":"#552300","on-secondary-container":"#007353","secondary":"#006c4e","on-primary-container":"#87c2b4","inverse-surface":"#263143","surface-variant":"#d8e3fb","surface-container-lowest":"#ffffff","primary-fixed-dim":"#96d2c4","tertiary-container":"#783400","surface":"#f9f9ff","on-primary":"#ffffff","error-container":"#ffdad6","surface-container":"#e7eeff","surface-container-highest":"#d8e3fb","on-secondary-fixed":"#002115","background":"#f9f9ff","on-tertiary-fixed":"#331200","error":"#ba1a1a","outline-variant":"#bfc9c5","on-background":"#111c2d","primary-container":"#0f5146","on-secondary":"#ffffff","outline":"#707976","surface-tint":"#2c685c","on-primary-fixed-variant":"#0d5045","tertiary-fixed-dim":"#ffb68e","surface-bright":"#f9f9ff","on-surface":"#111c2d","primary-fixed":"#b2efdf","primary":"#003930","surface-container-high":"#dee8ff","on-surface-variant":"#404946","on-tertiary":"#ffffff","on-secondary-fixed-variant":"#00513a","tertiary-fixed":"#ffdbca","secondary-fixed-dim":"#7bd8b1","secondary-container":"#97f5cc","on-error":"#ffffff","on-tertiary-container":"#ff9f68","surface-container-low":"#f0f3ff","on-tertiary-fixed-variant":"#763300","on-primary-fixed":"#00201b"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-sm":"0.5rem","space-xs":"0.25rem","space-md":"1rem","space-xl":"2rem","space-lg":"1.5rem","margin":"2rem","gutter-mobile":"1rem","gutter":"1.5rem","margin-mobile":"1rem"},"fontFamily":{"body-md":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"display":["Plus Jakarta Sans"]},"fontSize":{"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"600"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"headline-sm":["16px",{"lineHeight":"24px","fontWeight":"600"}],"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"500"}],"headline-lg-mobile":["22px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"display":["36px",{"lineHeight":"44px","letterSpacing":"-0.02em","fontWeight":"700"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between"><div class="flex flex-col"><div class="h-16 px-space-lg flex items-center gap-space-sm bg-surface-container-low"><div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center text-on-primary"><span class="material-symbols-outlined text-[24px]">forest</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary leading-tight">SGCV</span><span class="font-label-sm text-label-sm text-on-surface-variant leading-none">CC Ipê • Arcoverde-PE</span></div></div><div class="px-space-md py-space-sm"><div class="bg-secondary-container/30 px-space-sm py-space-xs rounded-lg flex items-center gap-space-xs mb-space-sm"><span class="material-symbols-outlined text-secondary text-[18px]">spa</span><span class="font-label-sm text-label-sm text-on-secondary-container font-semibold">Vínculos e Convivência</span></div></div><nav class="flex flex-col gap-space-xs px-space-md flex-1" data-active-classes="bg-primary-container text-on-primary font-label-lg rounded-lg shadow-sm"><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="painel-e-indicadores-da-direcao" href="#">Indicadores / Painel</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="listagem-de-participantes" href="#">Participantes</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="oficinas-e-atividades" href="#">Oficinas e Atividades</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="calendario-e-agenda-de-eventos" href="#">Calendário</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="ocorrencias-e-atendimentos-de-saude" href="#">Ocorrências de Saúde</a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="perfil-e-historico-do-participante" href="#">Ficha do Participante</a></nav></div><div class="p-space-md bg-surface-container-low/60 m-space-md rounded-xl flex flex-col gap-space-xs"><div class="flex items-center gap-space-xs text-secondary"><span class="material-symbols-outlined text-[16px]">verified_user</span><span class="font-label-sm text-label-sm font-semibold">Rede SUAS Protegida</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">Dados socioassistenciais tratados sob sigilo ético e LGPD.</p></div></aside><div class="pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md"><span class="font-label-md text-label-md text-on-surface-variant bg-surface-container px-space-sm py-space-xs rounded-full">Unidade Arcoverde / Polo Centro</span></div><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm pl-space-md"><div class="flex flex-col text-right"><span class="font-label-lg text-label-lg text-on-surface leading-tight">Helena Duarte</span><div class="flex items-center gap-space-xs justify-end"><span class="w-2 h-2 rounded-full bg-secondary"></span><span class="font-label-sm text-label-sm text-on-surface-variant">Direção • Ativa</span></div></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 px-space-xl pb-space-xl bg-surface flex-1"><div class="flex flex-col w-full">
+<!-- Top Action & Title Row -->
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-space-md mb-space-lg">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">Calendário</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Encontros, oficinas e eventos em uma agenda compartilhada.</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="flex items-center gap-space-xs bg-primary-container hover:bg-primary text-on-primary px-space-lg py-space-sm rounded-lg shadow-sm font-label-lg text-label-lg transition-all active:scale-[0.99] cursor-pointer" id="btn-novo-evento">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Cadastrar evento</span>
+</button>
+</div>
+</div>
+<!-- Calendar Controls Bar -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md mb-space-lg flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<!-- Navigation Group -->
+<div class="flex items-center gap-space-sm flex-wrap">
+<div class="flex items-center bg-surface-container-low rounded-lg p-1">
+<button aria-label="Semana anterior" class="w-8 h-8 flex items-center justify-center rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="px-space-md py-1 text-on-surface hover:bg-surface-container rounded font-label-md text-label-md transition-colors cursor-pointer">
+          Hoje
+        </button>
+<button aria-label="Próxima semana" class="w-8 h-8 flex items-center justify-center rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+<div class="flex items-center gap-space-xs pl-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">calendar_today</span>
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">2 a 6 de novembro de 2026</span>
+</div>
+</div>
+<!-- Filters Group -->
+<div class="flex items-center gap-space-sm flex-wrap">
+<!-- Filter Dropdown -->
+<div class="relative">
+<button class="flex items-center justify-between gap-space-sm px-space-md py-space-xs bg-surface-container-low hover:bg-surface-container text-on-surface rounded-lg font-label-md text-label-md transition-colors cursor-pointer min-w-[170px]" id="btn-filtro-oficinas">
+<span class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-secondary">tune</span>
+<span id="label-filtro">Todas as oficinas</span>
+</span>
+<span class="material-symbols-outlined text-[18px]">keyboard_arrow_down</span>
+</button>
+<div class="hidden absolute right-0 mt-1 w-56 bg-surface-container-lowest rounded-lg shadow-xl py-1 z-30 font-body-sm text-body-sm text-on-surface" id="menu-filtro-oficinas">
+<button class="w-full text-left px-space-md py-2 hover:bg-surface-container font-label-sm text-secondary flex items-center justify-between cursor-pointer" data-filter="todas">
+<span>Todas as oficinas</span>
+<span class="material-symbols-outlined text-[16px]">check</span>
+</button>
+<button class="w-full text-left px-space-md py-2 hover:bg-surface-container text-on-surface cursor-pointer" data-filter="movimento">Movimento e equilíbrio</button>
+<button class="w-full text-left px-space-md py-2 hover:bg-surface-container text-on-surface cursor-pointer" data-filter="danca">Dança e convivência</button>
+<button class="w-full text-left px-space-md py-2 hover:bg-surface-container text-on-surface cursor-pointer" data-filter="artesanato">Artesanato criativo</button>
+<button class="w-full text-left px-space-md py-2 hover:bg-surface-container text-on-surface cursor-pointer" data-filter="memoria">Memória em roda</button>
+</div>
+</div>
+<!-- View Toggle -->
+<div class="flex items-center bg-surface-container-low p-1 rounded-lg">
+<button class="px-space-md py-1.5 rounded-lg bg-secondary-container text-on-secondary-container font-label-md text-label-md shadow-xs transition-all cursor-pointer" id="toggle-semana">
+          Semana
+        </button>
+<button class="px-space-md py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all cursor-pointer" id="toggle-mes">
+          Eventos do mês
+        </button>
+</div>
+</div>
+</div>
+<!-- Main Grid + Form Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mb-space-xl items-start">
+<!-- Left Column: Weekly Grid (approx 68% / 8 cols) -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Grid Container with scroll for smaller screens -->
+<div class="w-full overflow-x-auto">
+<div class="min-w-[640px]">
+<!-- Calendar Days Header -->
+<div class="grid grid-cols-6 bg-surface-container-low/70 py-space-sm px-space-md text-center items-center">
+<div class="font-label-md text-label-md text-on-surface-variant text-left pl-space-xs">Hora</div>
+<div class="flex flex-col py-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Segunda</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">02 nov</span>
+</div>
+<div class="flex flex-col py-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Terça</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">03 nov</span>
+</div>
+<div class="flex flex-col py-1 bg-surface-container-high/80 rounded-lg shadow-xs">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase">Quarta</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold">04 nov</span>
+</div>
+<div class="flex flex-col py-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Quinta</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">05 nov</span>
+</div>
+<div class="flex flex-col py-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Sexta</span>
+<span class="font-headline-sm text-headline-sm text-on-surface">06 nov</span>
+</div>
+</div>
+<!-- Time Slot: 08:00 -->
+<div class="grid grid-cols-6 p-space-sm gap-2 min-h-[96px] items-stretch hover:bg-surface-container-low/30 transition-colors">
+<div class="flex items-start pt-2 pl-space-xs font-label-md text-label-md text-on-surface-variant">08:00</div>
+<!-- Segunda -->
+<div>
+<div class="h-full bg-secondary-container/40 hover:bg-secondary-container/60 p-2.5 rounded-lg flex flex-col justify-between transition-transform hover:-translate-y-0.5 cursor-pointer shadow-xs">
+<div>
+<div class="flex items-center gap-1 text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<p class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Movimento e equilíbrio</p>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">08:00 • Oficina</p>
+</div>
+<div class="flex items-center justify-between text-on-secondary-container font-label-sm text-[10px] mt-1 pt-1 bg-secondary-container/30 px-1.5 py-0.5 rounded">
+<span>Educador Carlos</span>
+<span class="material-symbols-outlined text-[14px]">fitness_center</span>
+</div>
+</div>
+</div>
+<!-- Terça -->
+<div class="bg-surface-container-low/20 rounded-lg"></div>
+<!-- Quarta (Today active column) -->
+<div class="bg-surface-container-high/30 rounded-lg p-0.5">
+<div class="h-full bg-secondary-container/40 hover:bg-secondary-container/60 p-2.5 rounded-lg flex flex-col justify-between transition-transform hover:-translate-y-0.5 cursor-pointer shadow-xs">
+<div>
+<div class="flex items-center gap-1 text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<p class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Movimento e equilíbrio</p>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">08:00 • Oficina</p>
+</div>
+<div class="flex items-center justify-between text-on-secondary-container font-label-sm text-[10px] mt-1 pt-1 bg-secondary-container/30 px-1.5 py-0.5 rounded">
+<span>Educador Carlos</span>
+<span class="material-symbols-outlined text-[14px]">fitness_center</span>
+</div>
+</div>
+</div>
+<!-- Quinta -->
+<div class="bg-surface-container-low/20 rounded-lg"></div>
+<!-- Sexta -->
+<div class="bg-surface-container-low/20 rounded-lg"></div>
+</div>
+<!-- Time Slot: 09:00 -->
+<div class="grid grid-cols-6 p-space-sm gap-2 min-h-[96px] items-stretch hover:bg-surface-container-low/30 transition-colors bg-surface-container-low/10">
+<div class="flex items-start pt-2 pl-space-xs font-label-md text-label-md text-on-surface-variant">09:00</div>
+<!-- Segunda -->
+<div class="bg-surface-container-low/20 rounded-lg"></div>
+<!-- Terça -->
+<div>
+<div class="h-full bg-secondary-container/40 hover:bg-secondary-container/60 p-2.5 rounded-lg flex flex-col justify-between transition-transform hover:-translate-y-0.5 cursor-pointer shadow-xs">
+<div>
+<div class="flex items-center gap-1 text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<p class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Dança e convivência</p>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">09:00 • Oficina</p>
+</div>
+<div class="flex items-center justify-between text-on-secondary-container font-label-sm text-[10px] mt-1 pt-1 bg-secondary-container/30 px-1.5 py-0.5 rounded">
+<span>Oficineira Mariana</span>
+<span class="material-symbols-outlined text-[14px]">music_note</span>
+</div>
+</div>
+</div>
+<!-- Quarta (Today) -->
+<div class="bg-surface-container-high/30 rounded-lg"></div>
+<!-- Quinta -->
+<div>
+<div class="h-full bg-secondary-container/40 hover:bg-secondary-container/60 p-2.5 rounded-lg flex flex-col justify-between transition-transform hover:-translate-y-0.5 cursor-pointer shadow-xs">
+<div>
+<div class="flex items-center gap-1 text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<p class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Dança e convivência</p>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">09:00 • Oficina</p>
+</div>
+<div class="flex items-center justify-between text-on-secondary-container font-label-sm text-[10px] mt-1 pt-1 bg-secondary-container/30 px-1.5 py-0.5 rounded">
+<span>Oficineira Mariana</span>
+<span class="material-symbols-outlined text-[14px]">music_note</span>
+</div>
+</div>
+</div>
+<!-- Sexta (EVENTO ÂMBAR) -->
+<div>
+<div class="h-full bg-tertiary-fixed/70 hover:bg-tertiary-fixed p-2.5 rounded-lg flex flex-col justify-between transition-transform hover:-translate-y-0.5 cursor-pointer shadow-xs">
+<div>
+<div class="flex items-center gap-1 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+<p class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Encontro de boas-vindas</p>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">09:00 • Evento</p>
+</div>
+<div class="flex items-center justify-between text-on-tertiary-fixed-variant font-label-sm text-[10px] mt-1 pt-1 bg-tertiary-fixed-dim/50 px-1.5 py-0.5 rounded">
+<span>Equipe Técnica CRAS</span>
+<span class="material-symbols-outlined text-[14px]">diversity_1</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Time Slot: 10:00 -->
+<div class="grid grid-cols-6 p-space-sm gap-2 min-h-[96px] items-stretch hover:bg-surface-container-low/30 transition-colors">
+<div class="flex items-start pt-2 pl-space-xs font-label-md text-label-md text-on-surface-variant">10:00</div>
+<!-- Segunda -->
+<div>
+<div class="h-full bg-secondary-container/40 hover:bg-secondary-container/60 p-2.5 rounded-lg flex flex-col justify-between transition-transform hover:-translate-y-0.5 cursor-pointer shadow-xs">
+<div>
+<div class="flex items-center gap-1 text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<p class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Artesanato criativo</p>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">10:00 • Oficina</p>
+</div>
+<div class="flex items-center justify-between text-on-secondary-container font-label-sm text-[10px] mt-1 pt-1 bg-secondary-container/30 px-1.5 py-0.5 rounded">
+<span>Dona Lúcia</span>
+<span class="material-symbols-outlined text-[14px]">palette</span>
+</div>
+</div>
+</div>
+<!-- Terça -->
+<div class="bg-surface-container-low/20 rounded-lg"></div>
+<!-- Quarta (Today) -->
+<div class="bg-surface-container-high/30 rounded-lg p-0.5">
+<div class="h-full bg-secondary-container/40 hover:bg-secondary-container/60 p-2.5 rounded-lg flex flex-col justify-between transition-transform hover:-translate-y-0.5 cursor-pointer shadow-xs">
+<div>
+<div class="flex items-center gap-1 text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<p class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Artesanato criativo</p>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">10:00 • Oficina</p>
+</div>
+<div class="flex items-center justify-between text-on-secondary-container font-label-sm text-[10px] mt-1 pt-1 bg-secondary-container/30 px-1.5 py-0.5 rounded">
+<span>Dona Lúcia</span>
+<span class="material-symbols-outlined text-[14px]">palette</span>
+</div>
+</div>
+</div>
+<!-- Quinta -->
+<div class="bg-surface-container-low/20 rounded-lg"></div>
+<!-- Sexta -->
+<div class="bg-surface-container-low/20 rounded-lg"></div>
+</div>
+<!-- Time Slot: 14:00 -->
+<div class="grid grid-cols-6 p-space-sm gap-2 min-h-[96px] items-stretch hover:bg-surface-container-low/30 transition-colors bg-surface-container-low/10">
+<div class="flex items-start pt-2 pl-space-xs font-label-md text-label-md text-on-surface-variant">14:00</div>
+<!-- Segunda -->
+<div class="bg-surface-container-low/20 rounded-lg"></div>
+<!-- Terça -->
+<div>
+<div class="h-full bg-secondary-container/40 hover:bg-secondary-container/60 p-2.5 rounded-lg flex flex-col justify-between transition-transform hover:-translate-y-0.5 cursor-pointer shadow-xs">
+<div>
+<div class="flex items-center gap-1 text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<p class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Memória em roda</p>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">14:00 • Oficina</p>
+</div>
+<div class="flex items-center justify-between text-on-secondary-container font-label-sm text-[10px] mt-1 pt-1 bg-secondary-container/30 px-1.5 py-0.5 rounded">
+<span>Psicologia Social</span>
+<span class="material-symbols-outlined text-[14px]">psychology</span>
+</div>
+</div>
+</div>
+<!-- Quarta (Today) -->
+<div class="bg-surface-container-high/30 rounded-lg p-0.5">
+<div class="h-full bg-secondary-container/40 hover:bg-secondary-container/60 p-2.5 rounded-lg flex flex-col justify-between transition-transform hover:-translate-y-0.5 cursor-pointer shadow-xs">
+<div>
+<div class="flex items-center gap-1 text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<p class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Memória em roda</p>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">14:00 • Oficina</p>
+</div>
+<div class="flex items-center justify-between text-on-secondary-container font-label-sm text-[10px] mt-1 pt-1 bg-secondary-container/30 px-1.5 py-0.5 rounded">
+<span>Psicologia Social</span>
+<span class="material-symbols-outlined text-[14px]">psychology</span>
+</div>
+</div>
+</div>
+<!-- Quinta -->
+<div class="bg-surface-container-low/20 rounded-lg"></div>
+<!-- Sexta (EVENTO ÂMBAR) -->
+<div>
+<div class="h-full bg-tertiary-fixed/70 hover:bg-tertiary-fixed p-2.5 rounded-lg flex flex-col justify-between transition-transform hover:-translate-y-0.5 cursor-pointer shadow-xs">
+<div>
+<div class="flex items-center gap-1 text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+<p class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Roda de conversa</p>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">14:00 • Evento</p>
+</div>
+<div class="flex items-center justify-between text-on-tertiary-fixed-variant font-label-sm text-[10px] mt-1 pt-1 bg-tertiary-fixed-dim/50 px-1.5 py-0.5 rounded">
+<span>Assistência e Saúde</span>
+<span class="material-symbols-outlined text-[14px]">groups</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Weekly Calendar Footer Legend -->
+<div class="bg-surface-container-low/50 px-space-lg py-space-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs bg-secondary-container/60 px-space-sm py-1 rounded-full text-on-secondary-container">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm font-semibold">Oficinas</span>
+</div>
+<div class="flex items-center gap-space-xs bg-tertiary-fixed px-space-sm py-1 rounded-full text-on-tertiary-fixed-variant">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+<span class="font-label-sm text-label-sm font-semibold">Eventos</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-outline">schedule</span>
+<span>Intervalo sem encontros: 11:30–14:00</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Registration Form Panel (approx 32% / 4 cols) -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col relative overflow-hidden">
+<!-- Decorative top subtle color band -->
+<div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-secondary to-primary-container"></div>
+<div class="mb-space-md pt-1">
+<div class="flex items-center gap-space-xs mb-1">
+<span class="material-symbols-outlined text-secondary text-[22px]">event_note</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Novo evento</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Preencha os dados para incluir na agenda.</p>
+</div>
+<form class="flex flex-col gap-space-md" id="form-evento">
+<!-- Event Name -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface" for="evento-nome">Nome do evento *</label>
+<input class="w-full h-11 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-secondary/30 shadow-xs transition-all" id="evento-nome" name="nome" placeholder="Ex.: Oficina comemorativa" required="" type="text" value="Encontro com as famílias"/>
+</div>
+<!-- Description -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface" for="evento-descricao">Descrição *</label>
+<textarea class="w-full p-space-md rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-secondary/30 shadow-xs resize-none transition-all" id="evento-descricao" name="descricao" placeholder="Descreva o propósito da atividade..." required="" rows="3">Partilha das atividades do mês e conversa com os responsáveis.</textarea>
+</div>
+<!-- Date -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface" for="evento-data">Data *</label>
+<div class="relative">
+<input class="w-full h-11 pl-space-md pr-10 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-secondary/30 shadow-xs transition-all" id="evento-data" name="data" placeholder="DD/MM/AAAA" required="" type="text" value="20/11/2026"/>
+<span class="material-symbols-outlined text-outline absolute right-3 top-2.5 text-[20px] pointer-events-none">calendar_month</span>
+</div>
+</div>
+<!-- Time -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-lg text-label-lg text-on-surface" for="evento-horario">Horário</label>
+<div class="relative">
+<input class="w-full h-11 pl-space-md pr-10 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-secondary/30 shadow-xs transition-all" id="evento-horario" name="horario" placeholder="00:00 às 00:00" type="text" value="14:00 às 16:00"/>
+<span class="material-symbols-outlined text-outline absolute right-3 top-2.5 text-[20px] pointer-events-none">schedule</span>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="w-full mt-space-xs flex items-center justify-center gap-space-xs bg-primary-container hover:bg-primary text-on-primary py-space-sm px-space-md rounded-lg shadow-sm font-label-lg text-label-lg transition-all active:scale-[0.99] cursor-pointer" id="btn-salvar-evento" type="submit">
+<span class="material-symbols-outlined text-[20px]">check</span>
+<span>Salvar evento</span>
+</button>
+<!-- Access permission notice -->
+<div class="flex items-center justify-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm pt-space-xs text-center">
+<span class="material-symbols-outlined text-[15px] text-secondary">admin_panel_settings</span>
+<span>Cadastro de eventos disponível à Direção.</span>
+</div>
+</form>
+</div>
+</div>
+<!-- Bottom Section: "Também neste mês" -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg mb-space-lg">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-xs mb-space-lg">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Também neste mês</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Eventos de novembro • todos os participantes são bem-vindos</p>
+</div>
+<div class="flex items-center gap-space-xs text-secondary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>Atividades abertas a familiares</span>
+</div>
+</div>
+<!-- 3 Monthly Events Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Event 1: 06 NOV -->
+<div class="bg-surface-container-low/60 hover:bg-surface-container-low p-space-md rounded-xl flex items-center gap-space-md transition-all hover:shadow-sm group cursor-pointer">
+<div class="w-16 h-16 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed-variant flex flex-col items-center justify-center shadow-xs flex-shrink-0 group-hover:scale-105 transition-transform">
+<span class="font-headline-md text-[18px] font-bold leading-none">06</span>
+<span class="font-label-sm text-[10px] font-bold uppercase tracking-wider mt-0.5">NOV</span>
+</div>
+<div class="flex flex-col min-w-0">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate group-hover:text-primary transition-colors">Roda de conversa</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">schedule</span>
+<span>14:00 • Envelhecer com autonomia</span>
+</p>
+<span class="mt-1 font-label-sm text-[11px] text-secondary font-semibold">Sala de Cidadania</span>
+</div>
+</div>
+<!-- Event 2: 13 NOV -->
+<div class="bg-surface-container-low/60 hover:bg-surface-container-low p-space-md rounded-xl flex items-center gap-space-md transition-all hover:shadow-sm group cursor-pointer">
+<div class="w-16 h-16 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed-variant flex flex-col items-center justify-center shadow-xs flex-shrink-0 group-hover:scale-105 transition-transform">
+<span class="font-headline-md text-[18px] font-bold leading-none">13</span>
+<span class="font-label-sm text-[10px] font-bold uppercase tracking-wider mt-0.5">NOV</span>
+</div>
+<div class="flex flex-col min-w-0">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate group-hover:text-primary transition-colors">Tarde de cantoria</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">schedule</span>
+<span>14:00 • Salão multiuso</span>
+</p>
+<span class="mt-1 font-label-sm text-[11px] text-secondary font-semibold">Encontro Musical Integrado</span>
+</div>
+</div>
+<!-- Event 3: 27 NOV -->
+<div class="bg-surface-container-low/60 hover:bg-surface-container-low p-space-md rounded-xl flex items-center gap-space-md transition-all hover:shadow-sm group cursor-pointer">
+<div class="w-16 h-16 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed-variant flex flex-col items-center justify-center shadow-xs flex-shrink-0 group-hover:scale-105 transition-transform">
+<span class="font-headline-md text-[18px] font-bold leading-none">27</span>
+<span class="font-label-sm text-[10px] font-bold uppercase tracking-wider mt-0.5">NOV</span>
+</div>
+<div class="flex flex-col min-w-0">
+<h3 class="font-headline-sm text-headline-sm text-on-surface truncate group-hover:text-primary transition-colors">Mostra de artesanato</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary">schedule</span>
+<span>09:00 • Pátio do centro</span>
+</p>
+<span class="mt-1 font-label-sm text-[11px] text-secondary font-semibold">Exposição de Obras do Ipê</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive script for toggles and responsive behaviors -->
+<script>
+    (function() {
+      // Toggle dropdown for oficinas
+      const filterBtn = document.getElementById('btn-filtro-oficinas');
+      const filterMenu = document.getElementById('menu-filtro-oficinas');
+      const labelFiltro = document.getElementById('label-filtro');
+
+      if (filterBtn && filterMenu) {
+        filterBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          filterMenu.classList.toggle('hidden');
+        });
+
+        document.addEventListener('click', () => {
+          if (!filterMenu.classList.contains('hidden')) {
+            filterMenu.classList.add('hidden');
+          }
+        });
+
+        filterMenu.querySelectorAll('button').forEach(item => {
+          item.addEventListener('click', (e) => {
+            const text = item.querySelector('span') ? item.querySelector('span').innerText : item.innerText;
+            labelFiltro.innerText = text;
+            filterMenu.classList.add('hidden');
+          });
+        });
+      }
+
+      // View toggle pills
+      const toggleSemana = document.getElementById('toggle-semana');
+      const toggleMes = document.getElementById('toggle-mes');
+
+      if (toggleSemana && toggleMes) {
+        toggleSemana.addEventListener('click', () => {
+          toggleSemana.className = 'px-space-md py-1.5 rounded-lg bg-secondary-container text-on-secondary-container font-label-md text-label-md shadow-xs transition-all cursor-pointer';
+          toggleMes.className = 'px-space-md py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all cursor-pointer';
+        });
+
+        toggleMes.addEventListener('click', () => {
+          toggleMes.className = 'px-space-md py-1.5 rounded-lg bg-secondary-container text-on-secondary-container font-label-md text-label-md shadow-xs transition-all cursor-pointer';
+          toggleSemana.className = 'px-space-md py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all cursor-pointer';
+        });
+      }
+
+      // Quick scroll or focus on "Cadastrar evento"
+      const btnNovo = document.getElementById('btn-novo-evento');
+      const nomeInput = document.getElementById('evento-nome');
+      if (btnNovo && nomeInput) {
+        btnNovo.addEventListener('click', () => {
+          nomeInput.focus();
+          nomeInput.select();
+        });
+      }
+
+      // Form feedback
+      const form = document.getElementById('form-evento');
+      const btnSalvar = document.getElementById('btn-salvar-evento');
+      if (form && btnSalvar) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const originalHTML = btnSalvar.innerHTML;
+          btnSalvar.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">sync</span><span>Salvando...</span>';
+          btnSalvar.classList.add('opacity-80');
+          setTimeout(() => {
+            btnSalvar.innerHTML = '<span class="material-symbols-outlined text-[20px]">check_circle</span><span>Evento incluído!</span>';
+            btnSalvar.classList.remove('opacity-80');
+            setTimeout(() => {
+              btnSalvar.innerHTML = originalHTML;
+            }, 2500);
+          }, 800);
+        });
+      }
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-low py-space-md px-space-xl text-center"><div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant"><span>© 2025 SGCV - Centro de Convivência Ipê • Secretaria de Assistência Social de Arcoverde-PE</span><span class="font-label-sm text-label-sm text-primary">Versão 2.4.0 • Sistema SUAS Municipal</span></div></footer></div></body></html>
