@@ -20,6 +20,18 @@ const validate = (schema) => (req, res, next) => {
   next();
 };
 const idParam = z.object({ id: z.coerce.number().int().positive() });
+function getIsoWeekday(value) {
+  const date = new Date(`${value}T00:00:00Z`);
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) return null;
+  return date.getUTCDay() || 7;
+}
+const dateValue = z.string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/)
+  .refine((value) => getIsoWeekday(value) !== null, { message: 'Data inválida.' });
+const weekdayDate = dateValue.refine((value) => {
+  const weekday = getIsoWeekday(value);
+  return weekday !== null && weekday <= 5;
+}, { message: 'A data deve ser de segunda a sexta-feira.' });
 
 app.get('/api/health', (_, res) => res.json({ status: 'ok', sistema: 'SGCV' }));
 
@@ -132,7 +144,7 @@ app.get('/api/oficinas', authenticate, (req,res)=>{
     horarios:db.prepare('SELECT dia_semana,hora_inicio,hora_fim FROM horario_oficina WHERE id_oficina=? ORDER BY dia_semana,hora_inicio').all(oficina.id_oficina),
   })));
 });
-app.post('/api/oficinas', authorize('Direção'), validate(z.object({ nome:z.string().min(2), descricao:z.string().optional(), capacidade_maxima:z.coerce.number().int().positive(), id_oficineiro:z.coerce.number().int().positive(), situacao:z.enum(['planejada','em andamento','concluida','cancelada']).optional(), horarios:z.array(z.object({dia_semana:z.number().int().min(1).max(7),hora_inicio:z.string().regex(/^\d{2}:\d{2}$/),hora_fim:z.string().regex(/^\d{2}:\d{2}$/)})).min(1), data_inicio:z.string().optional(),data_fim:z.string().optional()})), (req,res)=>{
+app.post('/api/oficinas', authorize('Direção'), validate(z.object({ nome:z.string().min(2), descricao:z.string().optional(), capacidade_maxima:z.coerce.number().int().positive(), id_oficineiro:z.coerce.number().int().positive(), situacao:z.enum(['planejada','em andamento','concluida','cancelada']).optional(), horarios:z.array(z.object({dia_semana:z.number().int().min(1).max(5),hora_inicio:z.string().regex(/^\d{2}:\d{2}$/),hora_fim:z.string().regex(/^\d{2}:\d{2}$/)})).min(1), data_inicio:z.string().optional(),data_fim:z.string().optional()})), (req,res)=>{
   const o=req.body;const responsable=db.prepare('SELECT * FROM usuario WHERE id_usuario=? AND perfil=? AND ativo=1').get(o.id_oficineiro,'Oficineiro');if(!responsable)return res.status(400).json({error:'Oficineiro inválido.'});
   for(const h of o.horarios){for(const x of db.prepare('SELECT ho.* FROM horario_oficina ho JOIN oficina of ON of.id_oficina=ho.id_oficina WHERE ho.dia_semana=? AND of.id_oficineiro=? AND of.situacao<>\'cancelada\'').all(h.dia_semana,o.id_oficineiro)){if(h.hora_inicio<x.hora_fim&&h.hora_fim>x.hora_inicio)return res.status(409).json({error:'Conflito de horário para o oficineiro.'});}}
   const tx=db.transaction(()=>{const r=db.prepare('INSERT INTO oficina(id_oficineiro,nome,descricao,capacidade_maxima,situacao,data_inicio,data_fim) VALUES(?,?,?,?,?,?,?)').run(o.id_oficineiro,o.nome,o.descricao||null,o.capacidade_maxima,o.situacao||'planejada',o.data_inicio||null,o.data_fim||null);for(const h of o.horarios)db.prepare('INSERT INTO horario_oficina(id_oficina,dia_semana,hora_inicio,hora_fim) VALUES(?,?,?,?)').run(r.lastInsertRowid,h.dia_semana,h.hora_inicio,h.hora_fim);return r.lastInsertRowid});res.status(201).json(db.prepare('SELECT * FROM oficina WHERE id_oficina=?').get(tx()));
@@ -143,7 +155,7 @@ app.patch('/api/oficinas/:id', authorize('Direção'), validate(z.object({
   capacidade_maxima:z.coerce.number().int().positive().optional(),
   id_oficineiro:z.coerce.number().int().positive().optional(),
   situacao:z.enum(['planejada','em andamento','concluida','cancelada']).optional(),
-  horarios:z.array(z.object({dia_semana:z.number().int().min(1).max(7),hora_inicio:z.string().regex(/^\d{2}:\d{2}$/),hora_fim:z.string().regex(/^\d{2}:\d{2}$/)})).min(1).optional(),
+  horarios:z.array(z.object({dia_semana:z.number().int().min(1).max(5),hora_inicio:z.string().regex(/^\d{2}:\d{2}$/),hora_fim:z.string().regex(/^\d{2}:\d{2}$/)})).min(1).optional(),
   data_inicio:z.string().optional(),
   data_fim:z.string().optional(),
 }).refine((value)=>Object.keys(value).length>0)), (req,res)=>{
@@ -201,12 +213,19 @@ app.get('/api/frequencias', authorize('Direção','Oficineiro','Profissional de 
   res.json(db.prepare(sql+' ORDER BY f.data_registro DESC,f.id_frequencia DESC').all(...params));
 });
 app.get('/api/oficinas/:id/frequencias', authorize('Direção','Oficineiro'), (req,res)=>{const id=Number(req.params.id);if(req.user.perfil==='Oficineiro'&&!db.prepare('SELECT 1 FROM oficina WHERE id_oficina=? AND id_oficineiro=?').get(id,req.user.sub))return res.status(403).json({error:'Esta oficina não pertence a você.'});res.json(db.prepare('SELECT * FROM frequencia WHERE id_oficina=? AND data_registro=?').all(id,req.query.data||new Date().toISOString().slice(0,10)));});
-app.post('/api/frequencias', authorize('Direção','Oficineiro'), validate(z.object({id_idoso:z.coerce.number().positive(),id_oficina:z.coerce.number().positive(),data_registro:z.string().regex(/^\d{4}-\d{2}-\d{2}$/),status:z.enum(['presente','ausente','ausencia_justificada'])})), (req,res)=>{
+app.post('/api/frequencias', authorize('Direção','Oficineiro'), validate(z.object({id_idoso:z.coerce.number().positive(),id_oficina:z.coerce.number().positive(),data_registro:dateValue,status:z.enum(['presente','ausente','ausencia_justificada'])})), (req,res)=>{
   const o=db.prepare('SELECT * FROM oficina WHERE id_oficina=?').get(req.body.id_oficina);if(!o||(req.user.perfil==='Oficineiro'&&o.id_oficineiro!==req.user.sub))return res.status(403).json({error:'Registro permitido apenas na oficina responsável.'});
+  const weekday = getIsoWeekday(req.body.data_registro);
+  const scheduledDays = db.prepare('SELECT dia_semana FROM horario_oficina WHERE id_oficina=?').all(o.id_oficina);
+  if (!scheduledDays.some((schedule) => schedule.dia_semana === weekday)) {
+    return res.status(400).json({error:'A frequência só pode ser registrada nos dias programados da oficina.'});
+  }
   db.prepare('INSERT INTO frequencia(id_idoso,id_oficina,data_registro,status) VALUES(?,?,?,?) ON CONFLICT(id_idoso,id_oficina,data_registro) DO UPDATE SET status=excluded.status').run(req.body.id_idoso,req.body.id_oficina,req.body.data_registro,req.body.status);res.json({ok:true});
 });
 
 app.post('/api/ocorrencias', authorize('Profissional de Saúde'), validate(z.object({id_idoso:z.coerce.number().positive(),id_oficina:z.coerce.number().positive().optional(),tipo:z.string().min(2),data_ocorrencia:z.string().min(10),descricao:z.string().min(5),providencia:z.string().optional()})), (req,res)=>{
+  const participant=db.prepare('SELECT situacao FROM idoso WHERE id_idoso=?').get(req.body.id_idoso);
+  if(!participant||participant.situacao!=='ativo')return res.status(400).json({error:'É necessário um participante ativo para registrar a ocorrência.'});
   const tx=db.transaction(()=>{const r=db.prepare('INSERT INTO ocorrencia(id_idoso,id_profissional,id_oficina,tipo,data_ocorrencia,descricao,resolvida) VALUES(?,?,?,?,?,?,?)').run(req.body.id_idoso,req.user.sub,req.body.id_oficina||null,req.body.tipo,req.body.data_ocorrencia,req.body.descricao,req.body.providencia?1:0);if(req.body.providencia)db.prepare('INSERT INTO providencia(id_ocorrencia,data_registro,descricao) VALUES(?,?,?)').run(r.lastInsertRowid,new Date().toISOString(),req.body.providencia);return r.lastInsertRowid});res.status(201).json(db.prepare('SELECT * FROM ocorrencia WHERE id_ocorrencia=?').get(tx()));
 });
 app.get('/api/ocorrencias', authorize('Direção','Profissional de Saúde'), (req,res)=>{
@@ -231,8 +250,8 @@ app.get('/api/comunicacoes', authorize('Direção'), (req,res)=>{
 });
 app.post('/api/comunicacoes', authorize('Direção'), validate(z.object({id_responsavel:z.coerce.number().positive(),data_comunicacao:z.string().min(10),meio_utilizado:z.string().min(2),motivo:z.string().min(5)})), (req,res)=>{const r=db.prepare('INSERT INTO comunicacao_responsavel(id_responsavel,id_direcao,data_comunicacao,meio_utilizado,motivo) VALUES(?,?,?,?,?)').run(req.body.id_responsavel,req.user.sub,req.body.data_comunicacao,req.body.meio_utilizado,req.body.motivo);res.status(201).json(db.prepare('SELECT * FROM comunicacao_responsavel WHERE id_comunicacao=?').get(r.lastInsertRowid));});
 
-app.post('/api/eventos', authorize('Direção'), validate(z.object({nome:z.string().min(2),descricao:z.string().optional(),data_evento:z.string().regex(/^\d{4}-\d{2}-\d{2}$/),hora_inicio:z.string().regex(/^\d{2}:\d{2}$/).optional(),hora_fim:z.string().regex(/^\d{2}:\d{2}$/).optional()})), (req,res)=>{const r=db.prepare('INSERT INTO evento(nome,descricao,data_evento,hora_inicio,hora_fim) VALUES(?,?,?,?,?)').run(req.body.nome,req.body.descricao||null,req.body.data_evento,req.body.hora_inicio||null,req.body.hora_fim||null);res.status(201).json(db.prepare('SELECT * FROM evento WHERE id_evento=?').get(r.lastInsertRowid));});
-app.patch('/api/eventos/:id', authorize('Direção'), validate(z.object({nome:z.string().min(2).optional(),descricao:z.string().optional(),data_evento:z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),hora_inicio:z.string().regex(/^\d{2}:\d{2}$/).optional(),hora_fim:z.string().regex(/^\d{2}:\d{2}$/).optional()}).refine((value)=>Object.keys(value).length>0)), (req,res)=>{const id=Number(req.params.id);if(!db.prepare('SELECT 1 FROM evento WHERE id_evento=?').get(id))return res.status(404).json({error:'Evento não encontrado.'});const fields=Object.keys(req.body).map((key)=>`${key}=?`);db.prepare(`UPDATE evento SET ${fields.join(',')} WHERE id_evento=?`).run(...Object.values(req.body),id);res.json(db.prepare('SELECT * FROM evento WHERE id_evento=?').get(id));});
+app.post('/api/eventos', authorize('Direção'), validate(z.object({nome:z.string().min(2),descricao:z.string().optional(),data_evento:weekdayDate,hora_inicio:z.string().regex(/^\d{2}:\d{2}$/).optional(),hora_fim:z.string().regex(/^\d{2}:\d{2}$/).optional()})), (req,res)=>{const r=db.prepare('INSERT INTO evento(nome,descricao,data_evento,hora_inicio,hora_fim) VALUES(?,?,?,?,?)').run(req.body.nome,req.body.descricao||null,req.body.data_evento,req.body.hora_inicio||null,req.body.hora_fim||null);res.status(201).json(db.prepare('SELECT * FROM evento WHERE id_evento=?').get(r.lastInsertRowid));});
+app.patch('/api/eventos/:id', authorize('Direção'), validate(z.object({nome:z.string().min(2).optional(),descricao:z.string().optional(),data_evento:weekdayDate.optional(),hora_inicio:z.string().regex(/^\d{2}:\d{2}$/).optional(),hora_fim:z.string().regex(/^\d{2}:\d{2}$/).optional()}).refine((value)=>Object.keys(value).length>0)), (req,res)=>{const id=Number(req.params.id);if(!db.prepare('SELECT 1 FROM evento WHERE id_evento=?').get(id))return res.status(404).json({error:'Evento não encontrado.'});const fields=Object.keys(req.body).map((key)=>`${key}=?`);db.prepare(`UPDATE evento SET ${fields.join(',')} WHERE id_evento=?`).run(...Object.values(req.body),id);res.json(db.prepare('SELECT * FROM evento WHERE id_evento=?').get(id));});
 app.get('/api/eventos', authenticate, (req,res)=>{let sql='SELECT * FROM evento WHERE 1=1',params=[];if(req.query.mes){sql+=' AND substr(data_evento,1,7)=?';params.push(req.query.mes);}res.json(db.prepare(sql+' ORDER BY data_evento,hora_inicio').all(...params));});
 
 app.get('/api/idosos/:id/historico', authorize('Direção'), (req,res)=>{const id=Number(req.params.id);res.json({inscricoes:db.prepare('SELECT * FROM inscricao WHERE id_idoso=?').all(id),frequencias:db.prepare('SELECT * FROM frequencia WHERE id_idoso=? ORDER BY data_registro').all(id),ocorrencias:db.prepare('SELECT o.*,p.descricao AS providencia FROM ocorrencia o LEFT JOIN providencia p ON p.id_ocorrencia=o.id_ocorrencia WHERE o.id_idoso=?').all(id)});});

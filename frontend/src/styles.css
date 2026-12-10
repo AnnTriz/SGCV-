@@ -191,6 +191,8 @@ td strong { color: #35483d; font-size: 10px; font-weight: 600; }
 .status-blue { background: #edf3f7; color: #63839a; }
 .status-purple { background: #f3eff8; color: #8970a7; }
 .status-red { background: #fdecec; color: #b44f4f; }
+.status-absence-alert { background: #fdecec; color: #b44f4f; }
+.status-disconnected { background: #f4e3e5; color: #8f3641; }
 .row-actions { width: 135px; text-align: right; }
 .more-button { width: 28px; height: 28px; border: 0; border-radius: 5px; background: transparent; color: #75847a; font-size: 19px; cursor: pointer; }
 .more-button:hover { background: #f4f7f4; }
@@ -198,6 +200,7 @@ td strong { color: #35483d; font-size: 10px; font-weight: 600; }
 .profile-contact-alert { margin-top: 14px; padding: 10px 12px; border: 1px solid #efcccc; border-radius: 6px; background: #fff7f7; color: #9d4949; }
 .profile-contact-alert strong { display: block; color: #9d4949; font-size: 11px; }
 .profile-contact-alert p { margin: 4px 0 0; color: #7e6262; font-size: 9px; }
+
 .table-footer { display: flex; min-height: 49px; align-items: center; justify-content: space-between; gap: 12px; padding: 0 18px; border-top: 1px solid #edf1ed; color: #8d9991; font-size: 9px; }
 .table-footer div { display: flex; gap: 6px; }
 .table-footer button { padding: 6px 9px; border: 1px solid #e8ede8; border-radius: 5px; background: #fff; color: #718078; font-size: 9px; }
@@ -333,6 +336,7 @@ td strong { color: #35483d; font-size: 10px; font-weight: 600; }
 .occurrence-close-option { display: flex; align-items: center; gap: 8px; color: #526459; font-size: 10px; font-weight: 600; }
 .occurrence-close-option input { width: 16px; height: 16px; accent-color: var(--green-800); }
 .occurrence-providence-text { margin: 0; padding: 10px 12px; border-radius: 6px; background: #f5f8f5; color: #46584d; font-size: 10px; line-height: 1.55; white-space: pre-wrap; }
+.absence-alert-released { margin: 0; padding: 10px 12px; border: 1px solid #d5e8d8; border-radius: 6px; background: #f1f8f2; color: #4a7753; font-size: 10px; font-weight: 600; }
 .occurrence-observation { display: grid; gap: 5px; }
 .occurrence-observation dt { color: #8d9a91; font-size: 9px; }
 .occurrence-observation dd { margin: 0; color: #46584d; font-size: 10px; line-height: 1.5; }

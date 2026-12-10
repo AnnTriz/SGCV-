@@ -105,6 +105,16 @@ describe('SGCV API', () => {
     const participant = await createParticipant(token);
     const participantId = participant.body.id_idoso;
 
+    for (const weekendDay of [6, 7]) {
+      const weekendWorkshop = await request(app).post('/api/oficinas').set('Authorization', `Bearer ${token}`).send({
+        nome: 'Oficina de fim de semana',
+        capacidade_maxima: 5,
+        id_oficineiro: instructorId,
+        horarios: [{ dia_semana: weekendDay, hora_inicio: '10:00', hora_fim: '11:00' }],
+      });
+      expect(weekendWorkshop.status).toBe(400);
+    }
+
     const createdWorkshop = await request(app).post('/api/oficinas').set('Authorization', `Bearer ${token}`).send({
       nome: 'Oficina de teste',
       descricao: 'Atividade de teste',
@@ -114,6 +124,26 @@ describe('SGCV API', () => {
     });
     expect(createdWorkshop.status).toBe(201);
     const workshopId = createdWorkshop.body.id_oficina;
+    for (const situacao of ['inativo', 'desligado']) {
+      const participantToBlock = await createParticipant(token);
+      const participantIdToBlock = participantToBlock.body.id_idoso;
+      const statusUpdate = await request(app).patch(`/api/idosos/${participantIdToBlock}`).set('Authorization', `Bearer ${token}`).send({
+        situacao,
+        ...(situacao === 'desligado' ? { motivo_desligamento: 'Solicitação de teste' } : {}),
+      });
+      expect(statusUpdate.status).toBe(200);
+      const blockedEnrollment = await request(app).post('/api/inscricoes').set('Authorization', `Bearer ${token}`).send({
+        id_idoso: participantIdToBlock,
+        id_oficina: workshopId,
+        data_matricula: '2026-05-20',
+      });
+      expect(blockedEnrollment.status).toBe(400);
+      expect(blockedEnrollment.body.error).toBe('Participante ativo obrigatório.');
+    }
+    const weekendWorkshopUpdate = await request(app).patch(`/api/oficinas/${workshopId}`).set('Authorization', `Bearer ${token}`).send({
+      horarios: [{ dia_semana: 7, hora_inicio: '10:00', hora_fim: '11:00' }],
+    });
+    expect(weekendWorkshopUpdate.status).toBe(400);
 
     const workshops = await request(app).get('/api/oficinas').set('Authorization', `Bearer ${token}`);
     expect(workshops.body.find((workshop) => workshop.id_oficina === workshopId).horarios).toEqual([
@@ -132,12 +162,27 @@ describe('SGCV API', () => {
     const attendance = await request(app).post('/api/frequencias').set('Authorization', `Bearer ${token}`).send({
       id_idoso: participantId,
       id_oficina: workshopId,
-      data_registro: '2026-05-21',
+      data_registro: '2026-05-18',
       status: 'presente',
     });
     expect(attendance.status).toBe(200);
+    const unscheduledAttendance = await request(app).post('/api/frequencias').set('Authorization', `Bearer ${token}`).send({
+      id_idoso: participantId,
+      id_oficina: workshopId,
+      data_registro: '2026-05-21',
+      status: 'presente',
+    });
+    expect(unscheduledAttendance.status).toBe(400);
     const attendanceList = await request(app).get(`/api/frequencias?id_oficina=${workshopId}`).set('Authorization', `Bearer ${token}`);
     expect(attendanceList.body[0]).toMatchObject({ id_idoso: participantId, status: 'presente' });
+
+    for (const weekendDate of ['2026-05-23', '2026-05-24']) {
+      const weekendEvent = await request(app).post('/api/eventos').set('Authorization', `Bearer ${token}`).send({
+        nome: 'Evento de fim de semana',
+        data_evento: weekendDate,
+      });
+      expect(weekendEvent.status).toBe(400);
+    }
 
     const event = await request(app).post('/api/eventos').set('Authorization', `Bearer ${token}`).send({
       nome: 'Evento de teste',
@@ -146,6 +191,10 @@ describe('SGCV API', () => {
       hora_fim: '15:00',
     });
     expect(event.status).toBe(201);
+    const weekendEventUpdate = await request(app).patch(`/api/eventos/${event.body.id_evento}`).set('Authorization', `Bearer ${token}`).send({
+      data_evento: '2026-05-24',
+    });
+    expect(weekendEventUpdate.status).toBe(400);
     const editedEvent = await request(app).patch(`/api/eventos/${event.body.id_evento}`).set('Authorization', `Bearer ${token}`).send({ nome: 'Evento atualizado' });
     expect(editedEvent.body.nome).toBe('Evento atualizado');
 
@@ -160,6 +209,23 @@ describe('SGCV API', () => {
     const healthToken = await login('health@test.local');
     const participant = await createParticipant(directorToken);
     const responsibleId = db.prepare('SELECT id_responsavel FROM responsavel WHERE id_idoso=?').get(participant.body.id_idoso).id_responsavel;
+
+    for (const situacao of ['inativo', 'desligado']) {
+      const participantToBlock = await createParticipant(directorToken);
+      const statusUpdate = await request(app).patch(`/api/idosos/${participantToBlock.body.id_idoso}`).set('Authorization', `Bearer ${directorToken}`).send({
+        situacao,
+        ...(situacao === 'desligado' ? { motivo_desligamento: 'Solicitação de teste' } : {}),
+      });
+      expect(statusUpdate.status).toBe(200);
+      const blockedOccurrence = await request(app).post('/api/ocorrencias').set('Authorization', `Bearer ${healthToken}`).send({
+        id_idoso: participantToBlock.body.id_idoso,
+        tipo: 'Acompanhamento',
+        data_ocorrencia: '2026-05-22T09:00:00.000Z',
+        descricao: 'Registro de atendimento de teste.',
+      });
+      expect(blockedOccurrence.status).toBe(400);
+      expect(blockedOccurrence.body.error).toBe('É necessário um participante ativo para registrar a ocorrência.');
+    }
 
     const occurrence = await request(app).post('/api/ocorrencias').set('Authorization', `Bearer ${healthToken}`).send({
       id_idoso: participant.body.id_idoso,

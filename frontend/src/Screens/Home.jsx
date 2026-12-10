@@ -44,6 +44,7 @@ const weekdays = [
 const workshopStatuses = ['Planejada', 'Em andamento', 'Concluída', 'Cancelada'];
 const DEFAULT_ABSENCE_ALERT_THRESHOLD = 3;
 const PAGE_SIZE = 30;
+const WEEKDAY_EVENT_ERROR = 'Eventos só podem ser cadastrados de segunda a sexta-feira.';
 
 function formatDateValue(dateValue) {
   return new Date(`${dateValue}T00:00:00`).toLocaleDateString('pt-BR');
@@ -192,6 +193,10 @@ function mapAttendance(item) {
   };
 }
 
+function normalizeAbsenceAlertDescription(description) {
+  return String(description ?? '').replace(/\s*\(limite:\s*\d+\)\.?$/i, '.');
+}
+
 function mapOccurrence(item) {
   const eventDate = new Date(item.data_ocorrencia);
   return {
@@ -204,7 +209,9 @@ function mapOccurrence(item) {
     date: item.data_ocorrencia,
     status: item.resolvida ? 'Encerrada' : 'Em acompanhamento',
     providencia: item.providencia || '',
-    observacoes: item.descricao,
+    observacoes: item.tipo === 'Alerta de faltas'
+      ? normalizeAbsenceAlertDescription(item.descricao)
+      : item.descricao,
     professional: item.profissional,
     closedAt: item.data_providencia,
   };
@@ -248,7 +255,7 @@ function findParticipantScheduleConflict(participantName, targetWorkshop, worksh
 
 const columnsByScreen = {
   listagem_de_participantes: ['Participante', 'Código', 'Idade', 'Situação', 'Alerta de faltas'],
-  gest_o_da_equipe: ['Profissional', 'Cargo', 'Área', 'Acesso ao sistema', 'Situação'],
+  gest_o_da_equipe: ['Profissional', 'Cargo', 'Área', 'Acesso ao sistema'],
   oficinas_e_atividades: ['Oficina', 'Horário', 'Responsável', 'Vagas', 'Situação'],
   minhas_oficinas: ['Oficina', 'Próximo encontro', 'Vagas', 'Situação'],
   modal_de_inscri_o_em_oficina: ['Participante', 'Oficina', 'Inscrição', 'Situação'],
@@ -273,6 +280,17 @@ function localDateValue(date = new Date()) {
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const day = String(date.getDate()).padStart(2, '0');
   return `${year}-${month}-${day}`;
+}
+
+function getWeekdayNumber(dateValue) {
+  const date = new Date(`${dateValue}T00:00:00`);
+  return Number.isNaN(date.getTime()) ? null : date.getDay() || 7;
+}
+
+function isWeekendDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const day = new Date(`${value}T00:00:00`).getDay();
+  return day === 0 || day === 6;
 }
 
 function formatBrazilianPhone(value) {
@@ -433,12 +451,13 @@ function Home({ user: authenticatedUser, onLogout }) {
   const [occurrenceParticipantError, setOccurrenceParticipantError] = useState('');
   const [occurrenceProvidenciaDraft, setOccurrenceProvidenciaDraft] = useState('');
   const [occurrenceCloseRequested, setOccurrenceCloseRequested] = useState(false);
+  const [absenceAlertOpeningId, setAbsenceAlertOpeningId] = useState(null);
   const [workshopScheduleError, setWorkshopScheduleError] = useState('');
   const [scheduleError, setScheduleError] = useState('');
   const [selectedRow, setSelectedRow] = useState(null);
   const [selectedParticipant, setSelectedParticipant] = useState(null);
   const [selectedProfessional, setSelectedProfessional] = useState(null);
-  const [selectedAttendanceWorkshopName, setSelectedAttendanceWorkshopName] = useState('');
+  const [selectedAttendanceWorkshopId, setSelectedAttendanceWorkshopId] = useState('');
   const [attendanceDate, setAttendanceDate] = useState(() => localDateValue());
   const [attendanceView, setAttendanceView] = useState('list');
   const [attendancePeriodStart, setAttendancePeriodStart] = useState(() => dateOffset(localDateValue(), -30));
@@ -535,9 +554,18 @@ function Home({ user: authenticatedUser, onLogout }) {
   const attendanceWorkshops = (rows.oficinas_e_atividades ?? []).filter((workshop) => (
     role !== 'oficineiro' || workshop.idOficineiro === authenticatedUser.id
   ));
-  const selectedAttendanceWorkshop = attendanceWorkshops.find((workshop) => workshop.name === selectedAttendanceWorkshopName)
+  const selectedAttendanceWorkshop = attendanceWorkshops.find((workshop) => String(workshop.id) === selectedAttendanceWorkshopId)
     ?? attendanceWorkshops[0]
     ?? null;
+  const attendanceDateIsScheduled = Boolean(selectedAttendanceWorkshop?.days?.includes(getWeekdayNumber(attendanceDate)));
+  const attendanceScheduleDescription = selectedAttendanceWorkshop
+    ? formatWorkshopSchedule(
+      selectedAttendanceWorkshop.days ?? [],
+      selectedAttendanceWorkshop.startTime,
+      selectedAttendanceWorkshop.endTime,
+    )
+    : '';
+  const attendanceScheduleError = `A frequência só pode ser registrada nos dias programados: ${attendanceScheduleDescription}.`;
   const attendanceRecords = rows.registro_de_presen_a_chamada ?? [];
   const attendanceParticipants = selectedAttendanceWorkshop
     ? [...new Set([
@@ -600,6 +628,48 @@ function Home({ user: authenticatedUser, onLogout }) {
         return history;
       }, {}))
     : [];
+  const occurrenceAbsenceAlerts = activeScreen.id === 'ocorr_ncias_e_atendimentos_de_sa_de'
+    ? (rows.listagem_de_participantes ?? [])
+      .map((participant) => ({
+        ...participant,
+        consecutiveAbsences: getParticipantConsecutiveAbsences(
+          participant.name,
+          attendanceRecords,
+          rows.oficinas_e_atividades ?? [],
+          rows.modal_de_inscri_o_em_oficina ?? [],
+          undefined,
+          getParticipantAbsenceAlertResetDate(
+            participant.name,
+            rows.ocorr_ncias_e_atendimentos_de_sa_de,
+          ),
+        ),
+      }))
+      .filter((participant) => participant.status === 'Ativo' && participant.consecutiveAbsences >= absenceThreshold)
+      .sort((first, second) => second.consecutiveAbsences - first.consecutiveAbsences)
+    : [];
+  const occurrenceAlertRows = occurrenceAbsenceAlerts.map((participant) => {
+    const savedAlert = (rows.ocorr_ncias_e_atendimentos_de_sa_de ?? []).find((record) => (
+      record.participantId === participant.id
+      && record.name === 'Alerta de faltas'
+      && record.status === 'Em acompanhamento'
+    ));
+    return {
+      ...(savedAlert ?? {
+        id: `alerta-faltas-${participant.id}`,
+        name: 'Alerta de faltas',
+        detail: participant.name,
+        secondary: new Date().toLocaleString('pt-BR'),
+        status: 'Em acompanhamento',
+      }),
+      kind: 'absence-alert',
+      participantId: participant.id,
+      participant,
+      consecutiveAbsences: participant.consecutiveAbsences,
+      observacoes: savedAlert
+        ? normalizeAbsenceAlertDescription(savedAlert.observacoes)
+        : `Alerta automático: ${participant.consecutiveAbsences} faltas consecutivas.`,
+    };
+  });
   const isAttendanceHistoryView = activeScreen.id === 'registro_de_presen_a_chamada' && attendanceView === 'history';
   const pageRows = activeScreen.id === 'minhas_oficinas'
     ? (rows.oficinas_e_atividades ?? [])
@@ -627,6 +697,12 @@ function Home({ user: authenticatedUser, onLogout }) {
       }))
     : activeScreen.id === 'registro_de_presen_a_chamada'
       ? isAttendanceHistoryView ? attendanceHistoryRows : attendanceParticipants
+    : activeScreen.id === 'ocorr_ncias_e_atendimentos_de_sa_de'
+      ? [
+        ...occurrenceAlertRows,
+        ...(rows.ocorr_ncias_e_atendimentos_de_sa_de ?? [])
+          .filter((record) => !occurrenceAlertRows.some((alert) => alert.id === record.id)),
+      ]
     : rows[activeScreen.id] ?? [];
   const columns = isAttendanceHistoryView
     ? ['Participante', 'Encontros registrados', 'Presente', 'Ausente', 'Ausência justificada']
@@ -644,7 +720,7 @@ function Home({ user: authenticatedUser, onLogout }) {
   const pageCount = Math.max(1, Math.ceil(filteredRows.length / PAGE_SIZE));
   useEffect(() => {
     setCurrentPage(1);
-  }, [activeScreen.id, attendanceDate, attendancePeriodEnd, attendancePeriodStart, attendanceView, filters, search, selectedAttendanceWorkshopName]);
+  }, [activeScreen.id, attendanceDate, attendancePeriodEnd, attendancePeriodStart, attendanceView, filters, search, selectedAttendanceWorkshopId]);
   useEffect(() => {
     setCurrentPage((pageNumber) => Math.min(pageNumber, pageCount));
   }, [pageCount]);
@@ -680,8 +756,9 @@ function Home({ user: authenticatedUser, onLogout }) {
     && role === 'administradora'
     && editingEntry.record.isCurrentUser;
   const occurrenceParticipants = rows.listagem_de_participantes ?? [];
+  const activeOccurrenceParticipants = occurrenceParticipants.filter((participant) => participant.status === 'Ativo');
   const normalizedParticipantQuery = normalizeSearchText(occurrenceParticipantQuery.trim());
-  const participantSuggestions = occurrenceParticipants.filter((participant) => (
+  const participantSuggestions = activeOccurrenceParticipants.filter((participant) => (
     !normalizedParticipantQuery || normalizeSearchText(participant.name).includes(normalizedParticipantQuery)
   ));
   const isDashboard = activeScreen.id === defaultScreen.id;
@@ -797,25 +874,84 @@ function Home({ user: authenticatedUser, onLogout }) {
       return;
     }
     try {
-      await api.ocorrencias.providencia(selectedRow.id, { descricao: providencia, encerrar: closeOccurrence });
+      const savedProvidence = await api.ocorrencias.providencia(selectedRow.id, { descricao: providencia, encerrar: closeOccurrence });
       const updatedRecord = {
         ...selectedRow,
         providencia,
         status: closeOccurrence ? 'Encerrada' : 'Em acompanhamento',
+        closedAt: closeOccurrence ? savedProvidence.data_registro : selectedRow.closedAt,
       };
       setRows((current) => ({
         ...current,
         ocorr_ncias_e_atendimentos_de_sa_de: (current.ocorr_ncias_e_atendimentos_de_sa_de ?? [])
-          .map((record) => record === selectedRow ? updatedRecord : record),
+          .map((record) => record.id === selectedRow.id ? updatedRecord : record),
       }));
       setSelectedRow(updatedRecord);
       setOccurrenceCloseRequested(false);
       setFormError('');
       setNotice(closeOccurrence
-        ? 'Providência registrada e ocorrência encerrada com sucesso.'
+        ? selectedRow.kind === 'absence-alert'
+          ? 'Providência registrada; participante liberado e alerta removido.'
+          : 'Providência registrada e ocorrência encerrada com sucesso.'
         : 'Providência registrada. A ocorrência permanece em acompanhamento.');
     } catch (error) {
       setFormError(error.message);
+    }
+  }
+
+  async function openAbsenceAlertDetails(participant) {
+    if (role !== 'saude') return;
+    const ongoingAlert = (rows.ocorr_ncias_e_atendimentos_de_sa_de ?? []).find((record) => (
+      record.participantId === participant.id
+      && record.name === 'Alerta de faltas'
+      && record.status === 'Em acompanhamento'
+    ));
+    if (ongoingAlert) {
+      setSelectedRow({
+        ...ongoingAlert,
+        kind: 'absence-alert',
+        consecutiveAbsences: participant.consecutiveAbsences,
+        participant,
+        observacoes: normalizeAbsenceAlertDescription(ongoingAlert.observacoes),
+      });
+      return;
+    }
+
+    setAbsenceAlertOpeningId(participant.id);
+    setNotice('');
+    const date = new Date().toISOString();
+    const description = `Alerta automático: ${participant.consecutiveAbsences} faltas consecutivas.`;
+    try {
+      const created = await api.ocorrencias.create({
+        id_idoso: participant.id,
+        tipo: 'Alerta de faltas',
+        data_ocorrencia: date,
+        descricao: description,
+      });
+      const occurrence = {
+        ...mapOccurrence({
+          ...created,
+          participante: participant.name,
+          profissional: authenticatedUser.name,
+          providencia: '',
+          data_providencia: null,
+        }),
+        kind: 'absence-alert',
+        consecutiveAbsences: participant.consecutiveAbsences,
+        participant,
+      };
+      setRows((current) => ({
+        ...current,
+        ocorr_ncias_e_atendimentos_de_sa_de: [
+          occurrence,
+          ...(current.ocorr_ncias_e_atendimentos_de_sa_de ?? []),
+        ],
+      }));
+      setSelectedRow(occurrence);
+    } catch (error) {
+      setNotice(error.message);
+    } finally {
+      setAbsenceAlertOpeningId(null);
     }
   }
 
@@ -1033,6 +1169,10 @@ function Home({ user: authenticatedUser, onLogout }) {
         setWorkshopScheduleError('Selecione pelo menos um dia da semana.');
         return;
       }
+      if (days.some((day) => !weekdays.some(({ value }) => value === day))) {
+        setWorkshopScheduleError('Oficinas só podem ser agendadas de segunda a sexta-feira.');
+        return;
+      }
       const startTime = formData.get('Horário de início')?.toString() ?? '';
       const endTime = formData.get('Horário de término')?.toString() ?? '';
       const timeError = validateTimeRange(startTime, endTime);
@@ -1114,6 +1254,11 @@ function Home({ user: authenticatedUser, onLogout }) {
       return;
     }
     if (screenId === 'calend_rio_e_agenda_de_eventos') {
+      const eventDate = formData.get('Data de realização')?.toString() ?? '';
+      if (isWeekendDate(eventDate)) {
+        setFormError(WEEKDAY_EVENT_ERROR);
+        return;
+      }
       const startTime = formData.get('Horário de início')?.toString() ?? '';
       const endTime = formData.get('Horário de término')?.toString() ?? '';
       const timeError = validateTimeRange(startTime, endTime);
@@ -1125,10 +1270,10 @@ function Home({ user: authenticatedUser, onLogout }) {
         ...existingRecord,
         name: formData.get('Nome do evento')?.toString().trim() ?? '',
         description: formData.get('Descrição')?.toString().trim() ?? '',
-        date: formData.get('Data de realização')?.toString() ?? '',
+        date: eventDate,
         startTime,
         endTime,
-        detail: formData.get('Data de realização')?.toString() ?? '',
+        detail: eventDate,
         secondary: 'Evento do centro',
         status: existingRecord?.status ?? 'Agendado',
         kind: 'event',
@@ -1158,8 +1303,8 @@ function Home({ user: authenticatedUser, onLogout }) {
       const participantCode = formData.get('Código do participante')?.toString() ?? '';
       const participantName = formData.get('Participante')?.toString().trim() ?? '';
       const participant = (rows.listagem_de_participantes ?? []).find((row) => row.detail === participantCode);
-      if (!participant || participant.name !== participantName) {
-        setOccurrenceParticipantError('Selecione um participante cadastrado para registrar a ocorrência.');
+      if (!participant || participant.status !== 'Ativo' || participant.name !== participantName) {
+        setOccurrenceParticipantError('Selecione um participante ativo para registrar a ocorrência.');
         return;
       }
       const observation = formData.get('Observações')?.toString().trim() ?? '';
@@ -1203,6 +1348,10 @@ function Home({ user: authenticatedUser, onLogout }) {
     }
     if (['Cancelada', 'Concluída'].includes(selectedAttendanceWorkshop?.status)) {
       setNotice('Não é possível registrar frequência em uma oficina cancelada ou concluída.');
+      return;
+    }
+    if (!attendanceDateIsScheduled) {
+      setNotice(attendanceScheduleError);
       return;
     }
     const records = attendanceRecords;
@@ -1440,10 +1589,12 @@ function Home({ user: authenticatedUser, onLogout }) {
                 disabled={isAttendanceScreen && (
                   !selectedAttendanceWorkshop
                   || (!callStarted && ['Cancelada', 'Concluída'].includes(selectedAttendanceWorkshop.status))
+                  || !attendanceDateIsScheduled
                 )}
                 onClick={() => {
                   if (isAttendanceScreen) {
                     if (!selectedAttendanceWorkshop) return;
+                    if (!attendanceDateIsScheduled) return;
                     if (callStarted) {
                       setAttendanceCloseRequested(true);
                       setNotice('');
@@ -1559,16 +1710,38 @@ function Home({ user: authenticatedUser, onLogout }) {
                       Histórico
                     </button>
                   </div>
+                  <label htmlFor="attendance-workshop">Oficina
+                    <select
+                      id="attendance-workshop"
+                      value={selectedAttendanceWorkshop ? String(selectedAttendanceWorkshop.id) : ''}
+                      onChange={(event) => {
+                        setSelectedAttendanceWorkshopId(event.target.value);
+                        setCallStarted(false);
+                        setAttendanceCloseRequested(false);
+                        setNotice('');
+                      }}
+                    >
+                      {!selectedAttendanceWorkshop && <option value="">Nenhuma oficina disponível</option>}
+                      {attendanceWorkshops.map((workshop) => (
+                        <option key={workshop.id} value={String(workshop.id)}>{workshop.name}</option>
+                      ))}
+                    </select>
+                  </label>
                   <label className="attendance-date-field" htmlFor="attendance-date">Data do encontro
                     <input id="attendance-date" type="date" value={attendanceDate} max={localDateValue()} onChange={(event) => { setAttendanceDate(event.target.value); setCallStarted(false); setAttendanceCloseRequested(false); }} />
                   </label>
                   {!isAttendanceHistoryView && (
-                    <small>
-                      {['Cancelada', 'Concluída'].includes(selectedAttendanceWorkshop?.status)
-                        ? `Consulta somente leitura: oficina ${selectedAttendanceWorkshop.status.toLocaleLowerCase('pt-BR')}. `
-                        : role !== 'administradora' ? 'Você só pode registrar presença nas oficinas sob sua responsabilidade. ' : ''}
-                      Alerta automático após {absenceThreshold} faltas consecutivas.
-                    </small>
+                    <>
+                      <small>
+                        {['Cancelada', 'Concluída'].includes(selectedAttendanceWorkshop?.status)
+                          ? `Consulta somente leitura: oficina ${selectedAttendanceWorkshop.status.toLocaleLowerCase('pt-BR')}. `
+                          : role !== 'administradora' ? 'Você só pode registrar presença nas oficinas sob sua responsabilidade. ' : ''}
+                        Alerta automático após {absenceThreshold} faltas consecutivas.
+                      </small>
+                      {selectedAttendanceWorkshop && !attendanceDateIsScheduled && (
+                        <small className="autocomplete-error" role="alert">{attendanceScheduleError}</small>
+                      )}
+                    </>
                   )}
                 </div>
               )}
@@ -1617,21 +1790,23 @@ function Home({ user: authenticatedUser, onLogout }) {
                               </div>
                             </td>
                           )}
-                          <td>
-                            {isAttendanceScreen && callStarted ? (
-                              <select
-                                className="attendance-status-select"
-                                aria-label={`Frequência de ${row.name}`}
-                                value={row.status === 'Pendente' ? '' : row.status}
-                                onChange={(event) => updateAttendance(row.name, selectedAttendanceWorkshop.name, event.target.value)}
-                              >
-                                <option value="" disabled>Selecionar situação</option>
-                                <option value="Presente">Presente</option>
-                                <option value="Ausente">Ausente</option>
-                                <option value="Ausência justificada">Ausência justificada</option>
-                              </select>
-                            ) : <span className={`status-pill ${statusClass(row.status)}`}><i />{row.status}</span>}
-                          </td>
+                          {activeScreen.id !== 'gest_o_da_equipe' && (
+                            <td>
+                              {isAttendanceScreen && callStarted ? (
+                                <select
+                                  className="attendance-status-select"
+                                  aria-label={`Frequência de ${row.name}`}
+                                  value={row.status === 'Pendente' ? '' : row.status}
+                                  onChange={(event) => updateAttendance(row.name, selectedAttendanceWorkshop.name, event.target.value)}
+                                >
+                                  <option value="" disabled>Selecionar situação</option>
+                                  <option value="Presente">Presente</option>
+                                  <option value="Ausente">Ausente</option>
+                                  <option value="Ausência justificada">Ausência justificada</option>
+                                </select>
+                              ) : <span className={`status-pill ${activeScreen.id === 'ocorr_ncias_e_atendimentos_de_sa_de' && row.name === 'Alerta de faltas' ? 'status-absence-alert' : statusClass(row.status)}`}><i />{row.status}</span>}
+                            </td>
+                          )}
                           {activeScreen.id === 'listagem_de_participantes' && (
                             <td>
                               {row.consecutiveAbsences >= absenceThreshold ? (
@@ -1663,7 +1838,18 @@ function Home({ user: authenticatedUser, onLogout }) {
                                 ? <button className="text-button" onClick={() => { setSelectedParticipant(row); window.location.hash = 'perfil_e_hist_rico_do_participante'; }}>Ver perfil</button>
                                 : activeScreen.id === 'gest_o_da_equipe'
                                   ? <button className="text-button" onClick={() => { setSelectedProfessional(row); window.location.hash = 'perfil_do_profissional'; }}>Ver perfil</button>
-                                : <button className="text-button" onClick={() => setSelectedRow(row)}>Ver detalhes</button>}
+                                  : row.kind === 'absence-alert'
+                                    ? <button
+                                      className="text-button"
+                                      disabled={role === 'saude' && absenceAlertOpeningId === row.participantId}
+                                      onClick={() => {
+                                        if (role === 'saude') openAbsenceAlertDetails(row.participant);
+                                        else setSelectedRow(row);
+                                      }}
+                                    >
+                                      {role === 'saude' && absenceAlertOpeningId === row.participantId ? 'Criando ficha...' : 'Ver detalhes'}
+                                    </button>
+                                    : <button className="text-button" onClick={() => setSelectedRow(row)}>Ver detalhes</button>}
                           </td>
                         </tr>
                       ))}
@@ -1731,7 +1917,7 @@ function Home({ user: authenticatedUser, onLogout }) {
                     </label>
                   );
                 }
-                if (formScreenId === 'gest_o_da_equipe' && editingEntry && field === 'Perfil de acesso') {
+                if (formScreenId === 'gest_o_da_equipe' && field === 'Perfil de acesso') {
                   return (
                     <label className="form-field" key={field}>{field}
                       <select
@@ -1741,7 +1927,7 @@ function Home({ user: authenticatedUser, onLogout }) {
                         defaultValue={editingEntry?.record.profile ?? ''}
                         onChange={() => setFormError('')}
                       >
-                        <option value="">Sem acesso</option>
+                        <option value="">{editingEntry ? 'Sem acesso' : 'Selecione um perfil'}</option>
                         <option value="Administradora">Administradora</option>
                         <option value="Oficineiro">Oficineiro</option>
                         <option value="Saúde">Saúde</option>
@@ -1750,7 +1936,7 @@ function Home({ user: authenticatedUser, onLogout }) {
                     </label>
                   );
                 }
-                if (formScreenId === 'gest_o_da_equipe' && editingEntry && field === 'Situação da conta') {
+                if (formScreenId === 'gest_o_da_equipe' && field === 'Situação da conta') {
                   return (
                     <label className="form-field" key={field}>{field}
                       <select
@@ -1761,8 +1947,8 @@ function Home({ user: authenticatedUser, onLogout }) {
                         <option value="Ativa">Ativa</option>
                         <option value="Inativa">Inativa</option>
                       </select>
-                      {!editingEntry.record.profile && <small className="autocomplete-help">Atribua um perfil para habilitar o acesso.</small>}
-                      {isEditingCurrentAdmin && <small className="autocomplete-help">A situação da sua própria conta não pode ser alterada.</small>}
+                      {editingEntry && !editingEntry.record.profile && <small className="autocomplete-help">Atribua um perfil para habilitar o acesso.</small>}
+                      {editingEntry && isEditingCurrentAdmin && <small className="autocomplete-help">A situação da sua própria conta não pode ser alterada.</small>}
                     </label>
                   );
                 }
@@ -1828,7 +2014,7 @@ function Home({ user: authenticatedUser, onLogout }) {
                         />
                         <input type="hidden" name="Código do participante" value={selectedOccurrenceParticipant?.detail ?? ''} />
                         {participantSuggestionsOpen && (participantSuggestions.length ? (
-                          <div className="participant-suggestions" id="occurrence-participant-suggestions" role="listbox" aria-label="Participantes cadastrados">
+                          <div className="participant-suggestions" id="occurrence-participant-suggestions" role="listbox" aria-label="Participantes ativos cadastrados">
                             {participantSuggestions.map((participant) => (
                               <button
                                 className="participant-suggestion"
@@ -1848,9 +2034,9 @@ function Home({ user: authenticatedUser, onLogout }) {
                               </button>
                             ))}
                           </div>
-                        ) : <div className="participant-suggestions-empty">Nenhum participante cadastrado encontrado.</div>)}
+                        ) : <div className="participant-suggestions-empty">Nenhum participante ativo encontrado.</div>)}
                       </div>
-                      <small className="autocomplete-help" id="occurrence-participant-help">Selecione uma pessoa já cadastrada no sistema.</small>
+                      <small className="autocomplete-help" id="occurrence-participant-help">Selecione um participante com situação ativa.</small>
                       {selectedOccurrenceParticipant && <small className="autocomplete-selection">Cadastro selecionado: {selectedOccurrenceParticipant.detail}</small>}
                       {occurrenceParticipantError && <small className="autocomplete-error" id="occurrence-participant-error" role="alert">{occurrenceParticipantError}</small>}
                     </div>
@@ -1911,7 +2097,8 @@ function Home({ user: authenticatedUser, onLogout }) {
                             || (formScreenId === 'listagem_de_participantes' && field === 'Data de nascimento' && (!editingEntry || Boolean(editingEntry.record.birthDate)))
                             || (formScreenId === 'gest_o_da_equipe' && field === 'E-mail' && Boolean(editingEntry?.record.profile))}
                           max={formScreenId === 'listagem_de_participantes' && field === 'Data de nascimento' ? maxBirthDate : undefined}
-                          aria-invalid={field === 'Horário de término' && Boolean(scheduleError)}
+                          aria-invalid={(field === 'Horário de término' && Boolean(scheduleError))
+                            || (formScreenId === 'calend_rio_e_agenda_de_eventos' && field === 'Data de realização' && formError === WEEKDAY_EVENT_ERROR)}
                           onChange={field.startsWith('Horário')
                             ? () => setScheduleError('')
                             : field.includes('Telefone')
@@ -1921,7 +2108,16 @@ function Home({ user: authenticatedUser, onLogout }) {
                               }
                               : field === 'E-mail'
                                 ? () => setFormError('')
-                                : undefined}
+                                : formScreenId === 'calend_rio_e_agenda_de_eventos' && field === 'Data de realização'
+                                  ? (event) => {
+                                    if (isWeekendDate(event.target.value)) {
+                                      event.target.value = '';
+                                      setFormError(WEEKDAY_EVENT_ERROR);
+                                    } else {
+                                      setFormError('');
+                                    }
+                                  }
+                                  : undefined}
                           placeholder={field.includes('Data') || field.startsWith('Horário') ? undefined : `Digite ${field.toLocaleLowerCase('pt-BR')}`}
                         />}
                     {field === 'Horário de término' && (
@@ -1930,10 +2126,14 @@ function Home({ user: authenticatedUser, onLogout }) {
                         {scheduleError && <small className="autocomplete-error" role="alert">{scheduleError}</small>}
                       </>
                     )}
+                    {formScreenId === 'calend_rio_e_agenda_de_eventos'
+                      && field === 'Data de realização'
+                      && formError === WEEKDAY_EVENT_ERROR
+                      && <small className="autocomplete-error" role="alert">{formError}</small>}
                   </label>
                 );
               })}
-              {formError && <small className="autocomplete-error" role="alert">{formError}</small>}
+              {formError && formError !== WEEKDAY_EVENT_ERROR && <small className="autocomplete-error" role="alert">{formError}</small>}
               <div className="modal-actions">
                 <button type="button" className="secondary-button" onClick={closeEntryModal}>Cancelar</button>
                 <button type="submit" className="primary-button">{editingEntry ? 'Salvar alterações' : formScreenId === 'listagem_de_participantes' ? 'Cadastrar participante' : formScreenId === 'gest_o_da_equipe' ? 'Cadastrar profissional' : 'Salvar registro'}</button>
@@ -1957,6 +2157,7 @@ function Home({ user: authenticatedUser, onLogout }) {
               participants={rows.listagem_de_participantes ?? []}
               enrollments={rows.modal_de_inscri_o_em_oficina ?? []}
               workshops={rows.oficinas_e_atividades ?? []}
+              attendanceRecords={attendanceRecords}
               canEnroll={role === 'administradora' || (role === 'oficineiro' && (selectedRow.responsible ?? selectedRow.secondary) === currentFacilitator.name)}
               onEnroll={enrollParticipants}
               onCancelEnrollment={cancelEnrollment}
@@ -1966,9 +2167,18 @@ function Home({ user: authenticatedUser, onLogout }) {
             />
           ) : (
             <section className="entry-modal" role="dialog" aria-modal="true" aria-labelledby="details-title">
-              <div className="modal-heading"><div><span className="modal-kicker">{activeScreen.id === 'gest_o_da_equipe' ? 'PERFIL DO PROFISSIONAL' : 'DETALHES'}</span><h2 id="details-title">{selectedRow.name}</h2></div><button className="close-button" onClick={() => setSelectedRow(null)} aria-label="Fechar detalhes">×</button></div>
+              <div className="modal-heading"><div><span className="modal-kicker">{selectedRow.kind === 'absence-alert' ? 'FICHA DO ALERTA' : activeScreen.id === 'gest_o_da_equipe' ? 'PERFIL DO PROFISSIONAL' : 'DETALHES'}</span><h2 id="details-title">{selectedRow.kind === 'absence-alert' ? 'Alerta de faltas' : selectedRow.name}</h2></div><button className="close-button" onClick={() => setSelectedRow(null)} aria-label="Fechar detalhes">×</button></div>
               <dl className="detail-list">
-                {columns.map((column, index) => (
+                {selectedRow.kind === 'absence-alert' ? (
+                  <>
+                    <div><dt>Situação</dt><dd>{selectedRow.status === 'Encerrada' ? 'Liberado' : selectedRow.status}</dd></div>
+                    <div><dt>Participante</dt><dd>{selectedRow.participant?.name ?? selectedRow.detail}</dd></div>
+                    <div><dt>Faltas consecutivas</dt><dd>{selectedRow.consecutiveAbsences}</dd></div>
+                    <div><dt>Responsável</dt><dd>{selectedRow.participant?.reference || selectedRow.participant?.emergencyName || 'Não informado'}</dd></div>
+                    <div><dt>Telefone</dt><dd>{selectedRow.participant?.emergencyPhone || selectedRow.participant?.phone || 'Não informado'}</dd></div>
+                    <div><dt>Data do alerta</dt><dd>{selectedRow.secondary}</dd></div>
+                  </>
+                ) : columns.map((column, index) => (
                   <div key={column}>
                     <dt>{column}</dt>
                     <dd>
@@ -1988,8 +2198,14 @@ function Home({ user: authenticatedUser, onLogout }) {
                 <section className="occurrence-providence" aria-labelledby="occurrence-providence-title">
                   <div className="section-heading">
                     <div>
-                      <h3 id="occurrence-providence-title">Providência associada</h3>
-                      <p>Obrigatória para encerrar uma ocorrência.</p>
+                      <h3 id="occurrence-providence-title">
+                        {selectedRow.kind === 'absence-alert' ? 'Providência para liberar o participante' : 'Providência associada'}
+                      </h3>
+                      <p>
+                        {selectedRow.kind === 'absence-alert'
+                          ? 'Registre a ação realizada para encerrar o alerta e reiniciar a contagem de faltas.'
+                          : 'Obrigatória para encerrar uma ocorrência.'}
+                      </p>
                     </div>
                   </div>
                   {selectedRow.observacoes && (
@@ -1999,39 +2215,50 @@ function Home({ user: authenticatedUser, onLogout }) {
                     </div>
                   )}
                   {role === 'saude' ? (
-                    <div className="occurrence-providence-form">
-                      <label className="form-field" htmlFor="occurrence-providence">
-                        Descrição da providência adotada
-                        <textarea
-                          id="occurrence-providence"
-                          name="Providência"
-                          rows="4"
-                          required
-                          value={occurrenceProvidenciaDraft}
-                          onChange={(event) => {
-                            setOccurrenceProvidenciaDraft(event.target.value);
-                            setFormError('');
-                          }}
-                          placeholder="Descreva o que foi feito pela equipe"
-                        />
-                      </label>
-                      {selectedRow.status !== 'Encerrada' && (
-                        <label className="occurrence-close-option">
-                          <input
-                            type="checkbox"
-                            checked={occurrenceCloseRequested}
-                            onChange={(event) => setOccurrenceCloseRequested(event.target.checked)}
+                    selectedRow.kind === 'absence-alert' && selectedRow.status === 'Encerrada' ? (
+                      <>
+                        <p className="occurrence-providence-text">{selectedRow.providencia}</p>
+                        <p className="absence-alert-released" role="status">Participante liberado; o alerta de faltas foi encerrado.</p>
+                      </>
+                    ) : (
+                      <div className="occurrence-providence-form">
+                        <label className="form-field" htmlFor="occurrence-providence">
+                          Descrição da providência adotada
+                          <textarea
+                            id="occurrence-providence"
+                            name="Providência"
+                            rows="4"
+                            required
+                            value={occurrenceProvidenciaDraft}
+                            onChange={(event) => {
+                              setOccurrenceProvidenciaDraft(event.target.value);
+                              setFormError('');
+                            }}
+                            placeholder="Descreva o que foi feito pela equipe"
                           />
-                          <span>Marcar esta ocorrência como encerrada</span>
                         </label>
-                      )}
-                      {formError && <small className="autocomplete-error" role="alert">{formError}</small>}
-                      <div className="modal-actions">
-                        <button className="primary-button" type="button" onClick={() => saveOccurrenceProvidencia(occurrenceCloseRequested)}>
-                          {selectedRow.status === 'Encerrada' ? 'Salvar providência' : 'Salvar providência'}
-                        </button>
+                        {selectedRow.status !== 'Encerrada' && selectedRow.kind !== 'absence-alert' && (
+                          <label className="occurrence-close-option">
+                            <input
+                              type="checkbox"
+                              checked={occurrenceCloseRequested}
+                              onChange={(event) => setOccurrenceCloseRequested(event.target.checked)}
+                            />
+                            <span>Marcar esta ocorrência como encerrada</span>
+                          </label>
+                        )}
+                        {formError && <small className="autocomplete-error" role="alert">{formError}</small>}
+                        <div className="modal-actions">
+                          <button
+                            className="primary-button"
+                            type="button"
+                            onClick={() => saveOccurrenceProvidencia(selectedRow.kind === 'absence-alert' || occurrenceCloseRequested)}
+                          >
+                            Salvar providência
+                          </button>
+                        </div>
                       </div>
-                    </div>
+                    )
                   ) : (
                     <p className={selectedRow.providencia ? 'occurrence-providence-text' : 'workshop-empty'}>
                       {selectedRow.providencia || (role === 'administradora'
@@ -2148,13 +2375,14 @@ function WorkshopDetails({ workshop, participants: participantRecords, enrollmen
   const capacity = Number(workshop.capacity ?? 0);
   const responsible = workshop.responsible ?? workshop.secondary;
   const availableSeats = capacity ? Math.max(capacity - participants.length, 0) : Infinity;
-  const availableParticipants = participantRecords.filter((participant) => !participants.includes(participant.name));
+  const activeParticipantRecords = participantRecords.filter((participant) => participant.status === 'Ativo');
+  const availableParticipants = activeParticipantRecords.filter((participant) => !participants.includes(participant.name));
   const [enrollmentOpen, setEnrollmentOpen] = useState(false);
   const [selectedParticipantCodes, setSelectedParticipantCodes] = useState([]);
   const [participantQuery, setParticipantQuery] = useState('');
   const [participantSuggestionsOpen, setParticipantSuggestionsOpen] = useState(false);
   const [enrollmentError, setEnrollmentError] = useState('');
-  const selectedParticipants = participantRecords.filter((participant) => selectedParticipantCodes.includes(participant.detail));
+  const selectedParticipants = activeParticipantRecords.filter((participant) => selectedParticipantCodes.includes(participant.detail));
   const normalizedParticipantQuery = normalizeSearchText(participantQuery.trim());
   const participantSuggestions = availableParticipants.filter((participant) => !selectedParticipantCodes.includes(participant.detail) && (
     !normalizedParticipantQuery || normalizeSearchText(participant.name).includes(normalizedParticipantQuery)
@@ -2164,7 +2392,7 @@ function WorkshopDetails({ workshop, participants: participantRecords, enrollmen
     event.preventDefault();
     if (!selectedParticipants.length || selectedParticipants.length !== selectedParticipantCodes.length
       || selectedParticipants.some((participant) => participants.includes(participant.name))) {
-      setEnrollmentError('Selecione pelo menos um participante ainda não inscrito nesta oficina.');
+      setEnrollmentError('Selecione participantes ativos que ainda não estejam inscritos nesta oficina.');
       return;
     }
     if (selectedParticipants.length > availableSeats) {
@@ -2288,7 +2516,7 @@ function WorkshopDetails({ workshop, participants: participantRecords, enrollmen
                     }}
                   />
                   {participantSuggestionsOpen && (participantSuggestions.length ? (
-                    <div className="participant-suggestions" id="workshop-participant-suggestions" role="listbox" aria-label="Participantes disponíveis" aria-multiselectable="true">
+                    <div className="participant-suggestions" id="workshop-participant-suggestions" role="listbox" aria-label="Participantes ativos disponíveis" aria-multiselectable="true">
                       {participantSuggestions.map((participant) => (
                         <button
                           className="participant-suggestion"
@@ -2322,10 +2550,10 @@ function WorkshopDetails({ workshop, participants: participantRecords, enrollmen
                         </button>
                       ))}
                     </div>
-                  ) : <div className="participant-suggestions-empty">Nenhum participante disponível encontrado.</div>)}
+                  ) : <div className="participant-suggestions-empty">Nenhum participante ativo disponível encontrado.</div>)}
                 </div>
                 <small className="autocomplete-help" id="workshop-participant-help">
-                  Digite e selecione pessoas cadastradas. {Number.isFinite(availableSeats) && `${availableSeats - selectedParticipantCodes.length} vagas restantes.`}
+                  Digite e selecione participantes ativos cadastrados. {Number.isFinite(availableSeats) && `${availableSeats - selectedParticipantCodes.length} vagas restantes.`}
                 </small>
                 {selectedParticipants.length > 0 && (
                   <div className="workshop-selected-participants" aria-label="Participantes selecionados">
@@ -2556,9 +2784,6 @@ function CalendarView({ events, workshops, canAdd, onAdd, onWorkshopSelect, onEv
               const isCenterEvent = event.kind === 'event';
               const isWorkshop = !isCenterEvent && workshops.some((workshop) => workshop.name === event.name);
               const EventTag = isWorkshop || isCenterEvent ? 'button' : 'div';
-              const dateLabel = event.date
-                ? new Date(`${event.date}T00:00:00`).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' })
-                : event.secondary;
               return (
                 <EventTag
                   className={`calendar-event blue${isWorkshop ? ' calendar-event-workshop' : ''}${isCenterEvent ? ' calendar-event-center calendar-event-center-button' : ''}`}
@@ -2572,11 +2797,7 @@ function CalendarView({ events, workshops, canAdd, onAdd, onWorkshopSelect, onEv
                       : undefined}
                 >
                   <small className="calendar-event-kind">{isCenterEvent ? 'Evento do centro' : isWorkshop ? 'Oficina' : 'Atividade'}</small>
-                  {dateLabel && <small>{dateLabel}</small>}
-                  {event.startTime && event.endTime && <small>Horário: {formatTimeRange(event.startTime, event.endTime)}</small>}
                   <strong>{event.name}</strong>
-                  {event.description && <small className="calendar-event-description">{event.description}</small>}
-                  {event.location && <small>{event.location}</small>}
                 </EventTag>
               );
             })}
@@ -2804,7 +3025,7 @@ function getRowValues(row, screenId, absenceThreshold = DEFAULT_ABSENCE_ALERT_TH
     return [row.name, row.detail, row.secondary, row.status, row.consecutiveAbsences];
   }
   if (screenId === 'gest_o_da_equipe') {
-    return [row.name, row.detail, row.secondary, row.accountStatus ?? 'Sem acesso', row.status];
+    return [row.name, row.detail, row.secondary, row.accountStatus ?? 'Sem acesso'];
   }
   if (screenId === 'oficinas_e_atividades') {
     const capacity = row.capacity;
@@ -2872,6 +3093,7 @@ function initials(name = '') {
 }
 
 function statusClass(status = '') {
+  if (/desligado/i.test(status)) return 'status-disconnected';
   if (/^falta$|ausente|cancelada|muitas faltas ao centro/i.test(status)) return 'status-red';
   if (/justificada/i.test(status)) return 'status-blue';
   if (/inativ[oa]|espera|pendente/i.test(status)) return 'status-orange';
