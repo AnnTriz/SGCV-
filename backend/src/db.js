@@ -135,6 +135,9 @@ export function initDb() {
   if (!userColumns.includes('telefone')) db.exec('ALTER TABLE usuario ADD COLUMN telefone VARCHAR(20)');
   if (!userColumns.includes('cargo')) db.exec('ALTER TABLE usuario ADD COLUMN cargo VARCHAR(100)');
   if (!userColumns.includes('area')) db.exec('ALTER TABLE usuario ADD COLUMN area VARCHAR(100)');
+  if (!userColumns.includes('removido_em')) db.exec('ALTER TABLE usuario ADD COLUMN removido_em DATETIME');
+  if (!userColumns.includes('exclusao_em')) db.exec('ALTER TABLE usuario ADD COLUMN exclusao_em DATETIME');
+  if (!userColumns.includes('reativado_em')) db.exec('ALTER TABLE usuario ADD COLUMN reativado_em DATETIME');
   const eventColumns = db.prepare('PRAGMA table_info(evento)').all().map((column) => column.name);
   if (!eventColumns.includes('hora_inicio')) db.exec('ALTER TABLE evento ADD COLUMN hora_inicio TIME');
   if (!eventColumns.includes('hora_fim')) db.exec('ALTER TABLE evento ADD COLUMN hora_fim TIME');

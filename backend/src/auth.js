@@ -1,4 +1,5 @@
 import jwt from 'jsonwebtoken';
+import { db } from './db.js';
 
 export const JWT_SECRET = process.env.JWT_SECRET || 'alterar-em-producao-sgcv-2026';
 
@@ -11,6 +12,10 @@ export function authenticate(req, res, next) {
   if (scheme !== 'Bearer' || !token) return res.status(401).json({ error: 'Autenticação requerida.' });
   try {
     req.user = jwt.verify(token, JWT_SECRET);
+    const user = db.prepare('SELECT ativo FROM usuario WHERE id_usuario=?').get(req.user.sub);
+    if (!user || !user.ativo) {
+      return res.status(401).json({ error: 'Conta inativa ou removida.' });
+    }
     next();
   } catch {
     return res.status(401).json({ error: 'Token inválido ou expirado.' });

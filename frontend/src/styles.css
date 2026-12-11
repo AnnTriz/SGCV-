@@ -268,6 +268,9 @@ td strong { color: #35483d; font-size: 10px; font-weight: 600; }
 .account-delete-confirmation h3 { margin: 0; color: #754d44; font-size: 11px; }
 .account-delete-confirmation p { margin: 6px 0 0; color: #8b6a62; font-size: 10px; line-height: 1.5; }
 .account-delete-confirmation .modal-actions { margin-top: 10px; padding-top: 10px; }
+.account-removal-notice { margin-top: 16px; padding: 12px; border: 1px solid #eedfae; border-radius: 6px; background: #fffaf0; color: #7a6634; }
+.account-removal-notice strong { display: block; font-size: 11px; }
+.account-removal-notice p { margin: 6px 0 0; font-size: 10px; line-height: 1.5; }
 .history-link { width: fit-content; padding: 2px 0; border: 0; background: transparent; color: #558163; font-size: 9px; font-weight: 600; cursor: pointer; }
 .history-link:hover { color: var(--green-950); }
 .form-field { display: grid; gap: 7px; color: #5a6c60; font-size: 10px; font-weight: 600; }

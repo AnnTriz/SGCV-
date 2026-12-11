@@ -40,6 +40,80 @@ describe('SGCV API', () => {
     expect(response.status).toBe(401);
   });
 
+  it('programa exclusão em 60 dias e permite reativar a conta', async () => {
+    const directorToken = await login();
+    const instructor = db.prepare("SELECT id_usuario FROM usuario WHERE email=?").get('instructor@test.local');
+
+    const removed = await request(app)
+      .patch(`/api/usuarios/${instructor.id_usuario}`)
+      .set('Authorization', `Bearer ${directorToken}`)
+      .send({ ativo: false });
+    expect(removed.status).toBe(200);
+    expect(removed.body.ativo).toBe(0);
+    expect(removed.body.removido_em).toEqual(expect.any(String));
+    expect(removed.body.exclusao_em).toEqual(expect.any(String));
+
+    const inactiveLogin = await request(app).post('/api/auth/login').send({
+      email: 'instructor@test.local',
+      senha: password,
+    });
+    expect(inactiveLogin.status).toBe(401);
+
+    const reactivated = await request(app)
+      .patch(`/api/usuarios/${instructor.id_usuario}`)
+      .set('Authorization', `Bearer ${directorToken}`)
+      .send({ ativo: true });
+    expect(reactivated.status).toBe(200);
+    expect(reactivated.body.ativo).toBe(1);
+    expect(reactivated.body.removido_em).toBeNull();
+    expect(reactivated.body.exclusao_em).toBeNull();
+  });
+
+  it('difere a duração máxima de oficinas e eventos', async () => {
+    const token = await login();
+    const instructorId = db.prepare("SELECT id_usuario FROM usuario WHERE email='instructor@test.local'").get().id_usuario;
+
+    const longWorkshop = await request(app).post('/api/oficinas').set('Authorization', `Bearer ${token}`).send({
+      nome: 'Oficina longa',
+      capacidade_maxima: 5,
+      id_oficineiro: instructorId,
+      horarios: [{ dia_semana: 1, hora_inicio: '08:00', hora_fim: '11:00' }],
+    });
+    expect(longWorkshop.status).toBe(400);
+    expect(longWorkshop.body.error).toBe('A duração máxima é de 2 horas.');
+
+    const longEvent = await request(app).post('/api/eventos').set('Authorization', `Bearer ${token}`).send({
+      nome: 'Evento longo',
+      data_evento: '2026-05-22',
+      hora_inicio: '08:00',
+      hora_fim: '13:00',
+    });
+    expect(longEvent.status).toBe(400);
+    expect(longEvent.body.error).toBe('A duração máxima é de 4 horas.');
+
+    const eventWithFourHours = await request(app).post('/api/eventos').set('Authorization', `Bearer ${token}`).send({
+      nome: 'Evento permitido',
+      data_evento: '2026-05-22',
+      hora_inicio: '08:00',
+      hora_fim: '12:00',
+    });
+    expect(eventWithFourHours.status).toBe(201);
+  });
+
+  it('trata conta inativa como dados inválidos', async () => {
+    db.prepare("UPDATE usuario SET ativo=0 WHERE email=?").run('director@test.local');
+
+    const response = await request(app).post('/api/auth/login').send({
+      email: 'director@test.local',
+      senha: password,
+    });
+
+    db.prepare("UPDATE usuario SET ativo=1 WHERE email=?").run('director@test.local');
+
+    expect(response.status).toBe(401);
+    expect(response.body.error).toBe('E-mail ou senha inválidos.');
+  });
+
   it('health responde', async () => {
     const response = await request(app).get('/api/health');
     expect(response.status).toBe(200);
@@ -246,6 +320,17 @@ describe('SGCV API', () => {
       providencia: 'Contato realizado com o responsável.',
     });
 
+    const directorAction = await request(app).post(`/api/ocorrencias/${occurrence.body.id_ocorrencia}/providencias`)
+      .set('Authorization', `Bearer ${directorToken}`)
+      .send({ descricao: 'Providência registrada pela Direção.', encerrar: true });
+    expect(directorAction.status).toBe(200);
+    const directorOccurrences = await request(app).get('/api/ocorrencias').set('Authorization', `Bearer ${directorToken}`);
+    expect(directorOccurrences.body[0]).toMatchObject({
+      id_ocorrencia: occurrence.body.id_ocorrencia,
+      resolvida: 1,
+      providencia: 'Providência registrada pela Direção.',
+    });
+
     const communication = await request(app).post('/api/comunicacoes').set('Authorization', `Bearer ${directorToken}`).send({
       id_responsavel: responsibleId,
       data_comunicacao: '2026-05-22T10:00:00.000Z',
@@ -270,5 +355,97 @@ describe('SGCV API', () => {
       status: 'presente',
     });
     expect(response.status).toBe(403);
+  });
+
+  it('CRUD de participante: cria, consulta, atualiza e realiza exclusão lógica', async () => {
+    const token = await login();
+
+    const created = await createParticipant(token);
+    expect(created.status).toBe(201);
+    const id = created.body.id_idoso;
+
+    const read = await request(app).get(`/api/idosos/${id}`).set('Authorization', `Bearer ${token}`);
+    expect(read.status).toBe(200);
+    expect(read.body.nome).toBe('Participante de teste');
+
+    const updated = await request(app).patch(`/api/idosos/${id}`).set('Authorization', `Bearer ${token}`).send({
+      nome: 'Participante atualizado',
+      situacao: 'ativo',
+    });
+    expect(updated.status).toBe(200);
+    expect(updated.body.nome).toBe('Participante atualizado');
+
+    const workshopResponse = await request(app).post('/api/oficinas').set('Authorization', `Bearer ${token}`).send({
+      nome: `Oficina do participante ${id}`,
+      capacidade_maxima: 5,
+      id_oficineiro: db.prepare("SELECT id_usuario FROM usuario WHERE email='instructor@test.local'").get().id_usuario,
+      horarios: [{ dia_semana: 2, hora_inicio: '13:00', hora_fim: '14:00' }],
+    });
+    expect(workshopResponse.status).toBe(201);
+    const workshopId = workshopResponse.body.id_oficina;
+
+    const enrollment = await request(app).post('/api/inscricoes').set('Authorization', `Bearer ${token}`).send({
+      id_idoso: id,
+      id_oficina: workshopId,
+      data_matricula: '2026-05-20',
+    });
+    expect(enrollment.status).toBe(201);
+
+    const cancelled = await request(app)
+      .patch(`/api/inscricoes/${enrollment.body.id_iscricao}/cancelar`)
+      .set('Authorization', `Bearer ${token}`);
+    expect(cancelled.status).toBe(200);
+    expect(cancelled.body.status).toBe('cancelada');
+
+    const disconnected = await request(app).patch(`/api/idosos/${id}`).set('Authorization', `Bearer ${token}`).send({
+      situacao: 'desligado',
+      motivo_desligamento: 'Encerramento solicitado em teste',
+    });
+    expect(disconnected.status).toBe(200);
+    expect(disconnected.body.situacao).toBe('desligado');
+  });
+
+  it('valida dados inválidos em cadastro e atualização', async () => {
+    const token = await login();
+
+    const invalidCreate = await request(app).post('/api/idosos').set('Authorization', `Bearer ${token}`).send({
+      nome: '',
+      data_nascimento: 'data-inválida',
+      contatos_emergencia: '',
+    });
+    expect(invalidCreate.status).toBe(400);
+    expect(invalidCreate.body.error).toBe('Dados inválidos.');
+
+    const invalidUpdate = await request(app).patch('/api/idosos/999999').set('Authorization', `Bearer ${token}`).send({
+      nome: 'Nome válido',
+    });
+    expect(invalidUpdate.status).toBe(404);
+    expect(invalidUpdate.body.error).toBe('Participante não encontrado.');
+  });
+
+  it('trata consultas e cancelamentos de registros inexistentes', async () => {
+    const token = await login();
+
+    const missingParticipant = await request(app).get('/api/idosos/999999').set('Authorization', `Bearer ${token}`);
+    expect(missingParticipant.status).toBe(404);
+    expect(missingParticipant.body.error).toBe('Participante não encontrado.');
+
+    const missingEnrollment = await request(app)
+      .patch('/api/inscricoes/999999/cancelar')
+      .set('Authorization', `Bearer ${token}`);
+    expect(missingEnrollment.status).toBe(404);
+    expect(missingEnrollment.body.error).toBe('Inscrição ativa não encontrada.');
+
+    const missingWorkshop = await request(app).patch('/api/oficinas/999999').set('Authorization', `Bearer ${token}`).send({
+      nome: 'Oficina inexistente',
+    });
+    expect(missingWorkshop.status).toBe(404);
+    expect(missingWorkshop.body.error).toBe('Oficina não encontrada.');
+
+    const missingEvent = await request(app).patch('/api/eventos/999999').set('Authorization', `Bearer ${token}`).send({
+      nome: 'Evento inexistente',
+    });
+    expect(missingEvent.status).toBe(404);
+    expect(missingEvent.body.error).toBe('Evento não encontrado.');
   });
 });

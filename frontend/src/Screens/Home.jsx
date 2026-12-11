@@ -143,6 +143,9 @@ function mapProfessional(item, currentUserId) {
     isCurrentUser: item.id_usuario === currentUserId,
     lastAccess: accessHistory[0] ? `${accessHistory[0].date} · ${accessHistory[0].time}` : '',
     accessHistory,
+    removedAt: item.removido_em || '',
+    deletionAt: item.exclusao_em || '',
+    reactivatedAt: item.reativado_em || '',
   };
 }
 
@@ -832,14 +835,23 @@ function Home({ user: authenticatedUser, onLogout }) {
   function saveRecord(screenId, record, createNotice, updateNotice) {
     if (editingEntry?.screenId === screenId) {
       const currentRecords = rows[screenId] ?? [];
-      const recordIndex = currentRecords.findIndex((item) => item === editingEntry.record);
+      const recordIndex = currentRecords.findIndex((item) => (
+        editingEntry.record.id != null
+          ? item.id === editingEntry.record.id
+          : item === editingEntry.record
+      ));
       if (recordIndex < 0) {
         setFormError('Este registro não está mais disponível. Feche e abra a ficha novamente.');
         return false;
       }
       setRows((current) => ({
         ...current,
-        [screenId]: (current[screenId] ?? []).map((item, index) => index === recordIndex ? record : item),
+        [screenId]: (current[screenId] ?? []).map((item, index) => (
+          index === recordIndex
+          || (record.id != null && item.id === record.id)
+            ? record
+            : item
+        )),
       }));
       if (screenId === 'listagem_de_participantes') setSelectedParticipant(record);
       if (screenId === 'gest_o_da_equipe' && activeScreen.id === 'perfil_do_profissional') setSelectedProfessional(record);
@@ -855,12 +867,13 @@ function Home({ user: authenticatedUser, onLogout }) {
     setModalOpen(false);
     setEditingEntry(null);
     setFormError('');
+    setRefreshVersion((version) => version + 1);
     return true;
   }
 
   async function saveOccurrenceProvidencia(closeOccurrence) {
-    if (role !== 'saude') {
-      setNotice('Somente profissionais de Saúde podem gerenciar esta ocorrência.');
+    if (role !== 'saude' && role !== 'administradora') {
+      setNotice('Somente profissionais de Saúde e a Direção podem gerenciar esta ocorrência.');
       return;
     }
     if (!selectedRow) return;
@@ -966,8 +979,15 @@ function Home({ user: authenticatedUser, onLogout }) {
       return;
     }
     try {
-      await api.users.update(person.id, { ativo: false });
-      const staffRecord = { ...person, status: 'Inativo', accountStatus: 'Inativa' };
+      const updated = await api.users.update(person.id, { ativo: false });
+      const staffRecord = {
+        ...person,
+        status: 'Inativo',
+        accountStatus: 'Inativa',
+        removedAt: updated.removido_em || '',
+        deletionAt: updated.exclusao_em || '',
+        reactivatedAt: '',
+      };
       setRows((current) => ({
         ...current,
         gest_o_da_equipe: (current.gest_o_da_equipe ?? []).map((record) => record.id === person.id ? staffRecord : record),
@@ -975,7 +995,35 @@ function Home({ user: authenticatedUser, onLogout }) {
       setDeleteAccountConfirmation(null);
       setSelectedRow(staffRecord);
       setSelectedProfessional(staffRecord);
-      setNotice(`Acesso de ${person.name} removido. O histórico foi preservado.`);
+      setNotice(`Acesso de ${person.name} removido. Exclusão definitiva prevista para 60 dias.`);
+    } catch (error) {
+      setFormError(error.message);
+    }
+  }
+
+  async function reactivateUserAccess(person) {
+    if (role !== 'administradora' || person.isCurrentUser) return;
+    if (!person.id) {
+      setNotice('Este profissional não possui uma conta vinculada ao servidor.');
+      return;
+    }
+    try {
+      const updated = await api.users.update(person.id, { ativo: true });
+      const staffRecord = {
+        ...person,
+        status: 'Ativo',
+        accountStatus: 'Ativa',
+        removedAt: '',
+        deletionAt: '',
+        reactivatedAt: updated.reativado_em || '',
+      };
+      setRows((current) => ({
+        ...current,
+        gest_o_da_equipe: (current.gest_o_da_equipe ?? []).map((record) => record.id === person.id ? staffRecord : record),
+      }));
+      setSelectedRow(staffRecord);
+      setSelectedProfessional(staffRecord);
+      setNotice(`Acesso de ${person.name} reativado.`);
     } catch (error) {
       setFormError(error.message);
     }
@@ -1175,7 +1223,7 @@ function Home({ user: authenticatedUser, onLogout }) {
       }
       const startTime = formData.get('Horário de início')?.toString() ?? '';
       const endTime = formData.get('Horário de término')?.toString() ?? '';
-      const timeError = validateTimeRange(startTime, endTime);
+      const timeError = validateTimeRange(startTime, endTime, 120);
       if (timeError) {
         setScheduleError(timeError);
         return;
@@ -1261,7 +1309,7 @@ function Home({ user: authenticatedUser, onLogout }) {
       }
       const startTime = formData.get('Horário de início')?.toString() ?? '';
       const endTime = formData.get('Horário de término')?.toString() ?? '';
-      const timeError = validateTimeRange(startTime, endTime);
+      const timeError = validateTimeRange(startTime, endTime, 240);
       if (timeError) {
         setScheduleError(timeError);
         return;
@@ -1659,6 +1707,7 @@ function Home({ user: authenticatedUser, onLogout }) {
               onRequestRemoveAccess={() => setDeleteAccountConfirmation(currentProfessional)}
               onCancelRemoveAccess={() => setDeleteAccountConfirmation(null)}
               onConfirmRemoveAccess={() => removeUserAccess(currentProfessional)}
+              onConfirmReactivateAccess={() => reactivateUserAccess(currentProfessional)}
             />
           ) : isProfile ? (
             <ProfileView
@@ -2122,7 +2171,11 @@ function Home({ user: authenticatedUser, onLogout }) {
                         />}
                     {field === 'Horário de término' && (
                       <>
-                        <small className="autocomplete-help">A duração máxima é de 2 horas.</small>
+                        <small className="autocomplete-help">
+                          {formScreenId === 'calend_rio_e_agenda_de_eventos'
+                            ? 'A duração máxima é de 4 horas.'
+                            : 'A duração máxima é de 2 horas.'}
+                        </small>
                         {scheduleError && <small className="autocomplete-error" role="alert">{scheduleError}</small>}
                       </>
                     )}
@@ -2143,7 +2196,7 @@ function Home({ user: authenticatedUser, onLogout }) {
         </div>
       )}
       {selectedRow && (
-        <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelectedRow(null); }}>
+        <div className="modal-backdrop" role="presentation">
           {selectedRow.kind === 'event' ? (
             <EventDetails
               event={selectedRow}
@@ -2214,7 +2267,7 @@ function Home({ user: authenticatedUser, onLogout }) {
                       <dd>{selectedRow.observacoes}</dd>
                     </div>
                   )}
-                  {role === 'saude' ? (
+                  {role === 'saude' || role === 'administradora' ? (
                     selectedRow.kind === 'absence-alert' && selectedRow.status === 'Encerrada' ? (
                       <>
                         <p className="occurrence-providence-text">{selectedRow.providencia}</p>
@@ -2261,9 +2314,7 @@ function Home({ user: authenticatedUser, onLogout }) {
                     )
                   ) : (
                     <p className={selectedRow.providencia ? 'occurrence-providence-text' : 'workshop-empty'}>
-                      {selectedRow.providencia || (role === 'administradora'
-                        ? 'A Direção pode encerrar ocorrências de muitas faltas ao centro.'
-                        : 'Nenhuma providência registrada.')}
+                      {selectedRow.providencia || 'Nenhuma providência registrada.'}
                     </p>
                   )}
                 </section>
@@ -2284,7 +2335,7 @@ function Home({ user: authenticatedUser, onLogout }) {
               {deleteAccountConfirmation === selectedRow && (
                 <section className="account-delete-confirmation" role="alertdialog" aria-labelledby="delete-account-title">
                   <h3 id="delete-account-title">Remover acesso ao sistema?</h3>
-                  <p>O cadastro profissional e o histórico de acessos serão preservados.</p>
+                  <p>A conta ficará inativa imediatamente. Os dados pessoais poderão ser excluídos definitivamente após 60 dias e os registros profissionais serão preservados.</p>
                   <div className="modal-actions">
                     <button className="secondary-button" onClick={() => setDeleteAccountConfirmation(null)}>Cancelar</button>
                     <button className="primary-button" onClick={() => removeUserAccess(selectedRow)}>Confirmar remoção</button>
@@ -2295,14 +2346,22 @@ function Home({ user: authenticatedUser, onLogout }) {
                 {role === 'administradora' && activeScreen.id === 'gest_o_da_equipe' && (
                   <>
                     {selectedRow.profile && (
-                      <button
-                        className="secondary-button"
-                        disabled={selectedRow.isCurrentUser}
-                        title={selectedRow.isCurrentUser ? 'Não é possível remover o próprio acesso.' : undefined}
-                        onClick={() => setDeleteAccountConfirmation(selectedRow)}
-                      >
-                        {selectedRow.isCurrentUser ? 'Seu acesso está protegido' : 'Remover acesso'}
-                      </button>
+                      selectedRow.status === 'Inativo'
+                        ? <button
+                            className="secondary-button"
+                            disabled={selectedRow.isCurrentUser}
+                            onClick={() => reactivateUserAccess(selectedRow)}
+                          >
+                            Reativar conta
+                          </button>
+                        : <button
+                            className="secondary-button"
+                            disabled={selectedRow.isCurrentUser}
+                            title={selectedRow.isCurrentUser ? 'Não é possível remover o próprio acesso.' : undefined}
+                            onClick={() => setDeleteAccountConfirmation(selectedRow)}
+                          >
+                            {selectedRow.isCurrentUser ? 'Seu acesso está protegido' : 'Remover acesso'}
+                          </button>
                     )}
                     <button className="secondary-button" onClick={() => openEditModal(selectedRow, 'gest_o_da_equipe')}>Editar profissional</button>
                   </>
@@ -2390,6 +2449,11 @@ function WorkshopDetails({ workshop, participants: participantRecords, enrollmen
 
   async function submitEnrollment(event) {
     event.preventDefault();
+    if (participantQuery.trim()) {
+      setEnrollmentError('Escolha o participante na lista antes de confirmar a inscrição.');
+      setParticipantSuggestionsOpen(true);
+      return;
+    }
     if (!selectedParticipants.length || selectedParticipants.length !== selectedParticipantCodes.length
       || selectedParticipants.some((participant) => participants.includes(participant.name))) {
       setEnrollmentError('Selecione participantes ativos que ainda não estejam inscritos nesta oficina.');
@@ -2586,7 +2650,13 @@ function WorkshopDetails({ workshop, participants: participantRecords, enrollmen
                   setParticipantSuggestionsOpen(false);
                   setEnrollmentError('');
                 }}>Cancelar</button>
-                <button className="primary-button" type="submit" disabled={!selectedParticipants.length}>Confirmar inscrição</button>
+                <button
+                  className="primary-button"
+                  type="submit"
+                  disabled={!selectedParticipants.length || Boolean(participantQuery.trim())}
+                >
+                  Confirmar inscrição
+                </button>
               </div>
             </form>
           )}
@@ -2817,6 +2887,7 @@ function ProfessionalProfileView({
   onRequestRemoveAccess,
   onCancelRemoveAccess,
   onConfirmRemoveAccess,
+  onConfirmReactivateAccess,
 }) {
   return (
     <>
@@ -2838,23 +2909,41 @@ function ProfessionalProfileView({
             <div><span>E-MAIL</span><strong>{professional.email || 'Não informado'}</strong></div>
             <div><span>TELEFONE</span><strong>{professional.phone || 'Não informado'}</strong></div>
             <div><span>ÚLTIMO ACESSO</span><strong>{professional.lastAccess || 'Sem acessos registrados'}</strong></div>
+            {professional.deletionAt && (
+              <div><span>EXCLUSÃO DEFINITIVA PREVISTA</span><strong>{new Date(professional.deletionAt).toLocaleDateString('pt-BR')}</strong></div>
+            )}
           </div>
+          {professional.status === 'Inativo' && professional.deletionAt && (
+            <section className="account-removal-notice" role="status">
+              <strong>Conta inativa — exclusão agendada</strong>
+              <p>A conta não pode acessar o sistema. Os registros profissionais serão preservados até a exclusão definitiva em {new Date(professional.deletionAt).toLocaleDateString('pt-BR')}.</p>
+            </section>
+          )}
           {canEdit && professional.profile && (
             <div className="modal-actions">
-              <button
-                className="secondary-button"
-                disabled={professional.isCurrentUser}
-                title={professional.isCurrentUser ? 'Não é possível remover o próprio acesso.' : undefined}
-                onClick={onRequestRemoveAccess}
-              >
-                {professional.isCurrentUser ? 'Seu acesso está protegido' : 'Remover acesso'}
-              </button>
+              {professional.status === 'Inativo'
+                ? <button
+                    className="secondary-button"
+                    disabled={professional.isCurrentUser}
+                    onClick={onConfirmReactivateAccess}
+                  >
+                    Reativar conta
+                  </button>
+                : <button
+                    className="secondary-button"
+                    disabled={professional.isCurrentUser}
+                    title={professional.isCurrentUser ? 'Não é possível remover o próprio acesso.' : undefined}
+                    onClick={onRequestRemoveAccess}
+                  >
+                    {professional.isCurrentUser ? 'Seu acesso está protegido' : 'Remover acesso'}
+                  </button>
+              }
             </div>
           )}
           {deleteConfirmation && (
             <section className="account-delete-confirmation" role="alertdialog" aria-labelledby="delete-account-title">
               <h3 id="delete-account-title">Remover acesso ao sistema?</h3>
-              <p>O cadastro profissional e o histórico de acessos serão preservados.</p>
+              <p>A conta ficará inativa imediatamente. Os dados pessoais poderão ser excluídos definitivamente após 60 dias e os registros profissionais serão preservados.</p>
               <div className="modal-actions">
                 <button className="secondary-button" onClick={onCancelRemoveAccess}>Cancelar</button>
                 <button className="primary-button" onClick={onConfirmRemoveAccess}>Confirmar remoção</button>
@@ -3068,15 +3157,17 @@ function timeToMinutes(value) {
   return (parts[0] * 60) + parts[1];
 }
 
-function validateTimeRange(startTime, endTime) {
-  const [startHour, startMinute] = startTime.split(':').map(Number);
-  const [endHour, endMinute] = endTime.split(':').map(Number);
-  const start = (startHour * 60) + startMinute;
-  const end = (endHour * 60) + endMinute;
+function validateTimeRange(startTime, endTime, maxMinutes = 120) {
+  const start = timeToMinutes(startTime);
+  const end = timeToMinutes(endTime);
 
-  if (!Number.isFinite(start) || !Number.isFinite(end)) return 'Informe os horários de início e término.';
+  if (start === null || end === null) return 'Informe os horários de início e término.';
   if (end <= start) return 'O horário de término deve ser posterior ao início.';
-  if (end - start > 120) return 'A duração máxima é de 2 horas.';
+  if (end - start > maxMinutes) {
+    return maxMinutes === 240
+      ? 'A duração máxima é de 4 horas.'
+      : 'A duração máxima é de 2 horas.';
+  }
   return '';
 }
 
